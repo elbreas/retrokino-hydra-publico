@@ -1,0 +1,24 @@
+import {test,beforeEach} from 'node:test';
+import assert from 'node:assert/strict';
+import {hContextData,hContextNow} from '../src/context.js';
+import {hRemoteCatalog,hParseCatalog} from '../src/connectors.js';
+import {hValidate,hCatalogUrls} from '../src/settings.js';
+import {hCache} from '../src/cache.js';
+import {hHealth} from '../src/health.js';
+import * as plugin from '../plugin.js';
+let settings,requests;
+const item={externalId:'film',edition:'cut-a',kind:'movie'};
+const raw=()=>({contentId:'film',edition:'cut-a',sourceUrl:'https://media.example.org/credits',cast:[{id:'a',name:'Actor',character:'Character'}],music:[{id:'m',title:'Song',artist:'Artist'}],cues:[{startMs:1000,endMs:2000,castIds:['a','nonexistent'],musicIds:['m']}]});
+const film=()=>({id:'film',title:'Fixture',kind:'movie',edition:'cut-a',license:'Authorized fixture',sourceUrl:'https://media.example.org/rights',streams:[{url:'https://media.example.org/film.mp4'}],cineInfo:raw()});
+beforeEach(()=>{settings={};requests=[];globalThis.kino={config:{get:k=>settings[k]},storage:{get:()=>null,set:()=>{}},fetch:async u=>{requests.push(u);return {ok:true,status:200,url:u,text:()=>JSON.stringify({schemaVersion:1,items:[film()]})};}};hCache.clear();hHealth().reset('catalog');});
+test('context binds credits to content ID and exact edition',()=>{for(const patch of [{contentId:'other'},{edition:'other'}])assert.equal(hContextData({...raw(),...patch},item,['media.example.org']),undefined);});
+test('context rejects unapproved provenance',()=>{assert.equal(hContextData({...raw(),sourceUrl:'https://evil.example/credits'},item,['media.example.org']),undefined);});
+test('episode context requires both season and episode',()=>{const e={...item,kind:'episode',season:1,number:2};assert.equal(hContextData(raw(),e,['media.example.org']),undefined);assert.ok(hContextData({...raw(),season:1,episode:2},e,['media.example.org']));});
+test('context interval boundaries are half open with known credits only',()=>{const data=hContextData(raw(),item,['media.example.org']);assert.deepEqual(hContextNow(data,999,item),[]);assert.equal(hContextNow(data,1000,item).length,2);assert.deepEqual(hContextNow(data,2000,item),[]);assert.deepEqual(data.cues[0].castIds,['a']);});
+test('unknown edition or invalid time cannot produce scene assertions',()=>{const data=hContextData({...raw(),edition:''},{...item,edition:''},['media.example.org']);assert.equal(data.cues.length,0);assert.deepEqual(hContextNow(data,1500,item),[]);assert.deepEqual(hContextNow(hContextData(raw(),item,['media.example.org']),NaN,item),[]);});
+test('context rejects invalid and oversize intervals, bounds credits and cues',()=>{const r=raw();r.cues=[{...r.cues[0],startMs:-1},{...r.cues[0],endMs:1000},{...r.cues[0],endMs:86400001}];assert.equal(hContextData(r,item,['media.example.org']).cues.length,0);r.cues=Array(200).fill(raw().cues[0]);assert.equal(hContextData(r,item,['media.example.org']).cues.length,100);});
+function configure(){settings.catalogUrl='https://primary.example.org/catalog.json';settings.authorizedHosts=[{url:'https://media.example.org/'},{url:'https://backup.example.org/',backup:'https://backup.example.org/catalog.json'}];}
+test('catalog mirror failover preserves primary namespace and avoids player starts',async()=>{configure();kino.fetch=async u=>{requests.push(u);return u.includes('primary.example.org')?{ok:false,status:404}:{ok:true,status:200,url:u,text:()=>JSON.stringify({schemaVersion:1,items:[film()]})};};const items=await hRemoteCatalog();assert.equal(items[0].ref,hParseCatalog({schemaVersion:1,items:[film()]})[0].ref);assert.deepEqual(requests,['https://primary.example.org/catalog.json','https://backup.example.org/catalog.json']);assert.equal(hHealth().report('catalog').failures,0);});
+test('catalog never fetches backup after security redirect rejection',async()=>{configure();kino.fetch=async u=>{requests.push(u);return {ok:false,status:302};};await assert.rejects(hRemoteCatalog(),{code:'security'});assert.equal(requests.length,1);assert.equal(hHealth().report('catalog').status,'En cuarentena');});
+test('mirrors must belong to explicitly configured origins and be bounded',()=>{configure();assert.equal(hValidate(settings),null);settings.authorizedHosts[1].backup='https://foreign.example.org/catalog.json';assert.ok(hValidate(settings).authorizedHosts);assert.equal(hCatalogUrls().length,1);});
+test('CineInfo player panel displays declared music and active interval without network',async()=>{configure();const result=await plugin.search('Fixture');requests=[];const panel=await plugin.panel({ref:result.items[0].ref,title:'Fixture',tab:'info',positionMs:1500});const text=JSON.stringify(panel);assert.match(text,/Música: Song/);assert.match(text,/En este intervalo/);assert.match(text,/No verificados/);assert.equal(requests.length,0);});

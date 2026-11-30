@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "my-film",
+      "title": "Mi película autorizada",
+      "kind": "movie",
+      "year": "2020",
+      "license": "Autorización del titular; sustituir por la licencia real",
+      "sourceUrl": "https://studio.example.org/derechos",
+      "categories": [
+        "movies",
+        "education"
+      ],
+      "streams": [
+        {
+          "url": "https://media.example.org/movie.mp4",
+          "label": "Copia autorizada",
+          "media": {
+            "container": "mp4",
+            "video": {
+              "height": 1080
+            }
+          }
+        }
+      ],
+      "subtitles": [
+        {
+          "contentId": "my-film",
+          "lang": "es-419",
+          "url": "https://media.example.org/movie.es.vtt"
+        }
+      ]
+    },
+    {
+      "id": "my-series",
+      "title": "Mi serie autorizada",
+      "kind": "series",
+      "license": "Autorización del titular; sustituir por la licencia real",
+      "sourceUrl": "https://studio.example.org/series",
+      "categories": [
+        "series"
+      ],
+      "episodes": [
+        {
+          "id": "s1e1",
+          "title": "Episodio 1",
+          "season": 1,
+          "number": 1,
+          "streams": [
+            {
+              "url": "https://media.example.org/s1e1.mp4"
+            }
+          ],
+          "subtitles": [
+            {
+              "contentId": "s1e1",
+              "season": 1,
+              "episode": 1,
+              "lang": "es-419",
+              "url": "https://media.example.org/s1e1.vtt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-live",
+      "title": "Mi canal autorizado",
+      "kind": "live",
+      "license": "Autorización de retransmisión; sustituir",
+      "sourceUrl": "https://studio.example.org/channel",
+      "categories": [
+        "live"
+      ],
+      "streams": [
+        {
+          "url": "https://media.example.org/live.m3u8"
+        }
+      ]
+    }
+  ]
+}

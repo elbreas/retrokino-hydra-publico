@@ -1,0 +1,1 @@
+2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407  dist/retrokino-hydra-0.6.2.kinoplugin

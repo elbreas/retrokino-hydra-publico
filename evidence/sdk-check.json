@@ -1,0 +1,158 @@
+{
+  "sandboxed": true,
+  "checks": 34,
+  "outboundFixtureCalls": 0,
+  "results": [
+    {
+      "name": "manifest",
+      "drops": []
+    },
+    {
+      "name": "home:[]",
+      "drops": []
+    },
+    {
+      "name": "browse:[\"open\"]",
+      "drops": []
+    },
+    {
+      "name": "search:[{\"q\":\"Sintel\"}]",
+      "drops": []
+    },
+    {
+      "name": "search:[{\"q\":\"Sintell\"}]",
+      "drops": []
+    },
+    {
+      "name": "search:[{\"q\":\"\"}]",
+      "drops": []
+    },
+    {
+      "name": "categories:[]",
+      "drops": []
+    },
+    {
+      "name": "section:[{\"tab\":\"series\"}]",
+      "drops": []
+    },
+    {
+      "name": "episodes:[\"caminandes\"]",
+      "drops": []
+    },
+    {
+      "name": "details:[\"sintel\"]",
+      "drops": []
+    },
+    {
+      "name": "liveCategories:[]",
+      "drops": []
+    },
+    {
+      "name": "liveChannels:[{\"categoryId\":\"own-live\"}]",
+      "drops": []
+    },
+    {
+      "name": "liveSearch:[{\"query\":\"test\"}]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"bbb\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"sintel\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"tears\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"spring\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"sprite\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"wing\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"caminandes-1\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"caminandes-2\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"caminandes-3\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-color\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-arctic\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-atoms\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-santorini\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-artemis\"]",
+      "drops": []
+    },
+    {
+      "name": "resolve:[\"nasa-apollo\"]",
+      "drops": []
+    },
+    {
+      "name": "panel:info",
+      "drops": []
+    },
+    {
+      "name": "panel:technical",
+      "drops": []
+    },
+    {
+      "name": "panel:health",
+      "drops": []
+    },
+    {
+      "name": "settingsStatus",
+      "result": {
+        "privacyStatus": "Desactivadas",
+        "catalogStatus": "15 obras abiertas · 6 documentales NASA · 3 episodios · 0 videos propios · 0 canales propios",
+        "healthStatus": "blender: Operativo · personal: Operativo · catalog: Desactivado manualmente · nasa: Operativo",
+        "cacheStatus": "0 entradas · 0/262144 bytes",
+        "releaseStatus": "0.6.2 alpha · API 19 · pruebas físicas pendientes"
+      },
+      "drops": []
+    },
+    {
+      "name": "action",
+      "result": {
+        "message": "Configuración local válida. Este diagnóstico no comprueba red ni reproducción.",
+        "refresh": false,
+        "clearSettings": []
+      },
+      "drops": []
+    },
+    {
+      "name": "validateSettings",
+      "result": {
+        "accepted": true
+      },
+      "drops": []
+    }
+  ]
+}

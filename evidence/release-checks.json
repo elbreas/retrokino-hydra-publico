@@ -1,0 +1,11 @@
+{
+  "previousFilesCompared": 293,
+  "previousFilesChanged": [],
+  "packageRuns": [
+    "retrokino-hydra-0.6.2.kinoplugin 41620 2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407\n",
+    "retrokino-hydra-0.6.2.kinoplugin 41620 2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407\n"
+  ],
+  "packageSha256": "2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407",
+  "entrySha256": "d7d53bd5467bea495458b3f2d0bfc90ea9241602ad7efb371a31a57b6635a544",
+  "matchesReaInputs": true
+}

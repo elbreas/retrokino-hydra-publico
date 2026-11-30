@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "film",
+      "title": "Ejemplo ficticio de estructura: sustituir todos los créditos",
+      "kind": "movie",
+      "edition": "montaje-autorizado-1",
+      "license": "Sustituir por autorización real",
+      "sourceUrl": "https://media.example.org/derechos",
+      "streams": [
+        {
+          "url": "https://media.example.org/film.mp4"
+        }
+      ],
+      "cineInfo": {
+        "contentId": "film",
+        "edition": "montaje-autorizado-1",
+        "sourceUrl": "https://media.example.org/creditos",
+        "cast": [
+          {
+            "id": "actor-1",
+            "name": "Actor de ejemplo (ficticio)",
+            "character": "Personaje de ejemplo"
+          }
+        ],
+        "music": [
+          {
+            "id": "song-1",
+            "title": "Canción de ejemplo (ficticia)",
+            "artist": "Artista de ejemplo"
+          }
+        ],
+        "cues": [
+          {
+            "startMs": 10000,
+            "endMs": 20000,
+            "castIds": [
+              "actor-1"
+            ],
+            "musicIds": [
+              "song-1"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

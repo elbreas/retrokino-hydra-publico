@@ -1,36 +1,37 @@
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
+
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
+
 # Seguridad y privacidad
 
-## Modelo de amenazas
+## Fronteras
 
-Entradas no confiables: datos remotos, enlaces del catálogo, metadatos, ajustes, referencias y paquetes de actualización. Activos: dispositivo, red local, credenciales, biblioteca personal y continuidad de reproducción. Fronteras: JavaScript Hydra, puente Kino, red/DNS y reproductor nativo.
+Entrada no confiable: configuración, JSON de proveedores, enlaces, imágenes, pistas, respuestas de red y eventos. El proveedor y el dispositivo/reproductor de Kino son fronteras distintas. Hydra no certifica el servidor ni los derechos por el hecho de recibir `license`.
 
-| Amenaza | Control de esta entrega | Límite residual |
-| --- | --- | --- |
-| Destino arbitrario / SSRF | HTTPS, sin userinfo/query/fragmento/puerto no estándar, DNS con etiquetas válidas; IP y nombres locales rechazados; allowlist exacta | JavaScript no resuelve DNS. La protección DNS/rebinding y los segmentos HLS dependen de Kino |
-| Redirección inesperada en fetch | `redirect: manual`; se rechazan 3xx y cambio de URL final | La reproducción nativa puede seguir redirecciones autorizadas por Kino |
-| Datos o JSON malicioso | Límites, tipos, profundidad y rechazo de claves de prototipo | El host descarga hasta 5 MB antes de que API 9 pueda inspeccionarlos |
-| Código remoto | Catálogo de datos, sin eval/import remoto, sin resolutor opaco | No se certifica toda la aplicación anfitriona |
-| Filtración de registros | Solo fuente fija, código enumerado, tiempo redondeado y latencia; 40 entradas | No se audita aquí la telemetría propia de Kino o Android |
-| Saturación | Semaphore, tamaños, páginas, TTL y breaker | Las cuotas JavaScript no controlan el consumo del decodificador nativo |
-| Catálogo comprometido | Orígenes explícitos, cuarentena ante URLs no admitidas y restablecimiento manual | Una declaración de licencia remota no es una verificación jurídica independiente |
-| Manipulación de paquete | SHA-256 externo opcional y hashes de cada payload; inventario exacto | Un hash recibido con un paquete del mismo atacante no autentica al autor |
+- Solo HTTPS y hosts exactos admitidos. Dominios fijos: video.blender.org (publicación del titular) y upload.wikimedia.org (episodio histórico, ahora devuelve 403). Orígenes personales adicionales requieren configuración explícita y aprobación de Kino.
+- Se rechazan credenciales embebidas, IP privadas/literales restringidas, protocolos ejecutables, rutas/formatos no admitidos y árboles JSON peligrosos. Redirecciones del fetch de Hydra se rechazan. No hay eval, Function, ejecución de descargas, APK, torrent ni código remoto.
+- Límite nativo de cuerpo JSON 512 KiB; respuestas cortadas, incluso un prefijo JSON válido, se rechazan antes de parsear. Reintentos y cola limitados. Las pruebas incluyen 403, 404, 410, 429, 500, JSON inválido, cambios de ajustes y concurrencia.
+- Pistas se asocian con obra, edición y episodio según datos declarados. No se transfieren de una alternativa a otra ni se inventan propiedades por el nombre del archivo.
+- La pantalla usa nodos declarativos del host, sin HTML/JS remoto. Fuentes de reproducción no se guardan en estado de pantalla ni favoritos. Referencias de botones se vuelven a comprobar.
+- Registros locales con códigos cerrados; sin stack remoto, búsquedas, títulos, URLs, credenciales, ID publicitario ni ID persistente de seguimiento. Sin telemetría ni jobs.
+- Favoritos y recientes son datos locales de uso; se guardan solo referencias, no identidad de la persona. La protección y separación de perfiles dependen de la instalación de Kino. No se anuncia cifrado propio.
 
-## Comportamiento del código entregado
+## Límites reales
 
-El runtime no contiene publicidad, identificadores de dispositivo, Telegram, tracking, jobs, WebView, sockets, comunicación con otros plugins, credenciales compartidas, DRM ni descargas de código. No contiene dependencias npm de ejecución. No se ejecutó código de los plugins de referencia.
+Las conexiones a videos/imágenes revelan IP y datos de transporte al proveedor como cualquier reproducción HTTPS. El chequeo lexical de host no controla DNS rebinding ni redirecciones/subrecursos de todos los reproductores, manifiestos HLS, subtítulos o cargadores de imágenes de Kino. Hydra no analiza recursivamente un HLS ni promete aislamiento de esos componentes: configure exclusivamente fuentes propias/de confianza. TLS, sandbox y permisos nativos dependen del host.
 
-Dominios fijos: `video.blender.org` (fuente y metadatos oficiales de películas abiertas) y `upload.wikimedia.org` (compatibilidad y referencias heredadas). CineInfo usa la función optativa `kino.meta`, con su propio transporte de metadatos administrado por Kino; las fotos admitidas se restringen a `image.tmdb.org` y los dos dominios anteriores. Un proveedor de metadatos no se convierte en fuente de reproducción.
+Un 2xx con muestra parcial no demuestra seguridad de un archivo, autorización, decodificación ni disponibilidad futura. No se elude el 403 de Caminandes 1. Se informa su estado pendiente.
 
-Los hosts adicionales deben proceder del catálogo configurado o de `authorizedHosts`; no se amplía el manifiesto a `any`. Los enlaces manuales están explícitamente escritos por el usuario. Reproducir contacta al proveedor y expone IP y solicitudes: privacidad del plugin no equivale a anonimato.
+El paquete manual no tiene firma de autor. SHA-256 verifica bytes al compararlo con una copia fiable del hash; no prueba quién publicó el archivo. No hay descarga/ejecución silenciosa ni sistema propio de firma inventado. Mantener respaldo y actualizar voluntariamente.
 
-## Incidentes y revisión
+## Incidentes
 
-Desde 0.5.1 se acotan cola, intentos por operación y concurrencia por host. Plazo agotado y cola llena se registran como `budget`/`busy`, sin atribuir fallo remoto. Respuestas tardías se descartan tras cambio/desactivación/restablecimiento. El pool espera trabajos iniciados antes de propagar un fallo, sin aparentar cancelación.
+Desactivar el conector del catálogo, limpiar caché/registros y restablecer conectores desde ajustes. Una infracción de admisión pone el conector en cuarentena; no desaparece por cambiar otra preferencia. El restablecimiento es explícito. Ante un paquete sospechoso, desinstalar y volver al respaldo verificado. No publicar ajustes personales ni logs sin revisar su contenido.
 
-Fichas remotas no pueden reemplazar IDs/año conocidos por otros incompatibles. No se consulta un episodio por la API de películas. La fusión conserva el año conocido y separa identidades ambiguas. Son controles de asociación, no verificación audiovisual binaria de las copias.
+## Delta vigente 0.6.1
 
-Un cambio de destino o una clave estructural peligrosa pone el conector remoto en cuarentena. No se reintenta hasta pulsar «Restablecer conectores». Antes de hacerlo, revisa el catálogo y sus dominios. Los fallos HTTP no se consideran prueba de malware. `clearLogs` y `clearCache` eliminan sus respectivos registros. No hay exportación automática de diagnósticos.
+Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
 
-## Publicación
+## Delta vigente 0.6.2
 
-Esta versión es local y sin firma. No se generó una identidad de autor ni se publicó el código en una tienda. Para distribuir un release firmado debe seleccionarse un repositorio del propietario, custodiar la clave fuera del ZIP, firmar con el SDK y verificar contra ese mismo repositorio. No se incluyen claves privadas. Ver `ROLLBACK.md`.
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

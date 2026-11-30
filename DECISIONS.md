@@ -1,38 +1,44 @@
-# Decisiones técnicas
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
 
-Estados: Resuelta = criterio elegido; Implementada = existe y fue comprobado en el entorno indicado; Pendiente de validación = requiere evidencia adicional; Experimental = evaluada, sin compromiso de estabilidad; Bloqueada = falta una capacidad o un dato imprescindible; Descartada = no se adopta en esta entrega, con motivo.
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
 
-| Definición | Estado | Resolución y evidencia |
-| --- | --- | --- |
-| API definitiva | Implementada / pendiente de validación física | API 9 por panel y metadatos por título; SDK acepta. Build 1309 aún no probada |
-| Arquitectura interna | Implementada | 18 módulos fuente, un entry y un paquete; sin runtime externo |
-| Distribución | Resuelta | Archivo manual privado; no se publica en tienda ni GitHub sin instrucción |
-| Actualizaciones | Implementada parcialmente | Semver, hashes, Preflight, original respaldado y rollback manual. Firma pendiente de identidad/repositorio del propietario |
-| Torcino | Experimental | No incorporado. Primero auditar IPC/recursos en dispositivo y consentimiento explícito; ver TORRENT-RESEARCH.md |
-| Fuentes multimedia | Implementada / pendiente de expansión | Blender abierto, fuentes manuales y catálogo JSON autorizado; disponibilidad HTTP en evidencia separada |
-| Metadatos | Implementada | `kino.meta` optativo; ids cuando existen o coincidencia de título/año; sin llaves embebidas |
-| CineInfo | Implementada parcialmente | Datos generales y reparto verificable del proveedor; información por escena bloqueada sin datos |
-| Audio | Implementada parcialmente | Preferencia por idioma declarado y asociación; pistas integradas requieren prueba nativa |
-| Subtítulos | Implementada parcialmente | VTT/SRT por id/episodio/edición; sincronización/SDH/forzados pendientes |
-| IPTV | Implementada parcialmente | HLS autorizado individual o por JSON. Importación M3U/XMLTV pendiente |
-| Servidores personales | Resuelta para perfil base | Enlaces HTTPS públicos. Autenticación/LAN de Jellyfin/Plex/Emby pendientes de un conector específico |
-| Android TV | Pendiente de validación | UI nativa y páginas de 12; no hay dispositivo conectado para medir foco, reproducción ni RAM |
-| Caché | Implementada | 262144 bytes serializados en memoria, 40 entradas, TTL 0/5/15/60; sin caché de video |
-| Concurrencia | Implementada | Dos peticiones por defecto, ajuste 1-3; ensayos de semaphore y recursos |
-| Diagnóstico | Implementada parcialmente | Códigos/tiempos locales y saneados; archivo exportado en dispositivo bloqueado por alcance API 9 elegido |
-| Seguridad | Implementada / validación nativa pendiente | Allowlist, validación, cuarentena y mínimo privilegio; DNS/reproductor pertenecen a Kino |
-| Interfaz | Implementada parcialmente | Secciones/categorías y panel. `screen`/temas globales no se solicitan para evitar elevar API y permisos sin validación |
-| Dependencias | Implementada | Cero paquetes npm runtime/build; SDK oficial solo como verificador de desarrollo fijado por commit |
-| Recuperación | Implementada | Fallback local, breaker, restablecimiento manual y paquete original. Configuración no se exporta automáticamente |
-| Identidad | Resuelta provisionalmente | Se conserva nombre/id/icono de RetroKino Hydra; XuperHydra/ONE PIECE sigue como identidad del proyecto |
-| Licencia | Resuelta provisionalmente | Código privado `UNLICENSED`; sin conceder una licencia abierta sobre material de terceros |
-| Pruebas reales | Pendiente de validación | HTTP público comprobado por separado; instalación y reproducción móvil/TV pendientes |
-| Mantenimiento | Resuelta | Cambios de conectores mediante fuente revisada, pruebas, nuevo paquete y decisión manual de instalar |
+# Decisiones
 
-No se solicitó una decisión sobre opciones reversibles de implementación. Elegir una clave de autor definitiva, publicar y probar en dispositivos propios queda fuera de esta ejecución local.
+| Definición | Resolución / estado |
+| --- | --- |
+| API definitiva | Implementada API 19 por barra integrada/Back; compatibilidad física 1309 pendiente |
+| Arquitectura | Implementada: 21 módulos internos, único instalable |
+| Distribución | Resuelta manual; tienda privada pendiente |
+| Actualizaciones | Implementados versión/hash/paquete reproducible y rollback manual; firma pendiente |
+| Torcino | Experimental futuro, no integrado ni obligatorio |
+| Resolver propio | Descartado para esta entrega por coste/superficie nativa |
+| Fuentes | Implementadas Blender, personal y JSON; 17/18 muestras de medios 2xx, un episodio pendiente |
+| Metadatos | Implementados locales y TMDB opcional de Kino; IMDb como identidad declarada, no scraping |
+| CineInfo | Implementado contexto local y enriquecimiento comprobado; escenas/minutos bloqueados por falta de datos |
+| Audio | Implementada prioridad/pistas declaradas; decodificación/detección real pendiente |
+| Subtítulos | Implementada correspondencia SRT/VTT; sincronización real pendiente |
+| IPTV | Implementadas entradas HLS autorizadas; M3U/EPG pendiente |
+| Servidores personales | URLs HTTPS/exportación JSON implementadas; clientes login pendientes |
+| Android TV | Implementada UI adaptable y comprobaciones SDK; mando/hardware pendiente |
+| Caché | Implementada LRU 256 KiB/40 entradas, TTL 15 min por defecto |
+| Concurrencia | Implementada 2 por defecto, ajustable 1–3; óptimo de hardware pendiente |
+| Diagnóstico | Implementados códigos locales; exportación voluntaria por UI pendiente |
+| Seguridad | Implementadas fronteras y cuarentena; límites del host/DNS/HLS documentados |
+| Interfaz | Implementadas pantalla, ficha, fuentes, carruseles; tema global descartado para esta entrega |
+| Dependencias | Sin dependencias de producción añadidas; herramientas fijadas y documentadas |
+| Recuperación | Implementados limpieza/restablecimiento y rollback manual; restauración automática pendiente |
+| Identidad | Resuelta provisional: RetroKino Hydra / Thousand Sunny alpha, icono anterior conservado |
+| Licencia | Resuelta conservadoramente UNLICENSED; apertura de licencia requiere decisión del autor |
+| Pruebas reales | Pendientes de 0.6.0; video anterior muestra solo evidencia parcial de 0.5.1 móvil |
+| Mantenimiento | Implementados snapshot reproducible/fixtures/tests/hashes; calendario y responsables pendientes |
+| Referencias | Xuper central y YojaTV secundaria; código propio, sin backends/credenciales ajenos |
 
-## Resoluciones 0.5.1 derivadas de REA
+Los valores de rendimiento se eligen como límites conservadores reversibles, no como números óptimos medidos en Android. La API no se subió para funciones futuras. Ninguna opción activa un experimento vacío ni pide instalar APK externas.
 
-Implementadas y comprobadas con fixtures: cuota HTTP compartida, cola por host, descarte de generaciones antiguas, drenaje del pool, snapshots single-flight, grupos de identidad conservadores y recuperación por tandas. Se conserva API 9. Servir un catálogo anterior durante un refresh queda pendiente: no se anuncian enlaces caducados como confirmados para imitar una referencia.
+## Delta vigente 0.6.1
 
-Descartadas: telemetría/aporte de sesiones, evaluación de HTML externo, hosts `any` y validaciones que convierten 403/errores de política en éxito. No se copiaron conectores ajenos. REA 6.10.1 (MIT) es una herramienta externa de desarrollo, no dependencia de Hydra. Evidencia y límites en `REA-AUDIT.md`.
+Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
+
+## Delta vigente 0.6.2
+
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

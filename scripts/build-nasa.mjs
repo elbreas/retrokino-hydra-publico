@@ -1,0 +1,12 @@
+// Rebuild curated metadata from retained first-party JSON. No live downloads or code imports.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+// Inline URL admission is intentionally duplicated here to avoid importing runtime/snapshot modules into this generator.
+function asset(raw,id){const u=new URL(raw);if(!['http:','https:'].includes(u.protocol)||u.hostname!=='images-assets.nasa.gov'||u.port||u.username||u.password||u.hash||u.search)throw Error('Unapproved asset');const path=decodeURIComponent(u.pathname),prefix='/video/'+id+'/';if(!path.startsWith(prefix)||path.slice(prefix.length).includes('/'))throw Error('Wrong content');u.protocol='https:';return u.href;}
+const titles=['El color del espacio','Secretos del Ártico','De cenizas y átomos','Nuestra Tierra alienígena: volcanes de Santorini','Artemis II: entrenamiento geológico en Islandia','Apollo 11: producciones históricas'];
+const refs=['nasa-color','nasa-arctic','nasa-atoms','nasa-santorini','nasa-artemis','nasa-apollo'];
+const selected=JSON.parse(readFileSync(resolve(root,'evidence/nasa/selection.json')));if(selected.length!==6)throw Error('Unexpected selection');
+const rows=selected.map((record,i)=>{const data=record.data[0],id=data.nasa_id;const urls=[...new Set(JSON.parse(readFileSync(resolve(root,'evidence/nasa/asset-'+i+'.json'))).map(u=>asset(u,id)))];const files=urls.filter(u=>/~(medium|large|small|mobile|orig)\.mp4$/i.test(new URL(u).pathname)).map(url=>({url}));if(!files.length)throw Error('No video');const poster=urls.find(u=>/~medium(?:_\d+)?\.jpg$/i.test(new URL(u).pathname))||urls.find(u=>/\.jpg$/i.test(new URL(u).pathname));return {ref:refs[i],title:titles[i],originalTitle:data.title,aliases:[data.title],nasaId:id,summary:String(data.description||'').replace(/<[^>]*>/g,' ').slice(0,1400),sourceUrl:'https://images.nasa.gov/details/'+encodeURIComponent(id),...(poster?{poster,backdrop:poster}:{}),files,subtitles:urls.filter(u=>/\.(srt|vtt)$/i.test(new URL(u).pathname)).map(url=>({url,contentId:id,lang:'und'})),license:'Uso informativo conforme a NASA Media Usage Guidelines; no implica patrocinio',publishedAt:data.date_created};});
+writeFileSync(resolve(root,'src/nasa-data.js'),'// Curated NASA publication metadata; no bundled images/videos.\nexport const H_NASA = '+JSON.stringify(rows)+';\n');console.log('Generated '+rows.length+' curated official NASA records');

@@ -1,52 +1,51 @@
-# Arquitectura
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
 
-La aplicación carga un solo archivo JavaScript. Los módulos fuente se ordenan por dependencias y se unen sin minificación con `scripts/build.mjs`. Este compilador admite únicamente imports relativos de nombres, sin alias, reexports encadenados, imports dinámicos ni ciclos. `--check` exige igualdad byte a byte entre fuentes y entry publicado. No se descarga código.
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
 
-| Módulo | Responsabilidad implementada |
+# Arquitectura de Thousand Sunny
+
+21 módulos ES internos se concatenan en plugin.js mediante scripts/build.mjs. El instalable único contiene manifiesto, entry, icono y metadatos de exportación. No carga JavaScript remoto ni módulos de terceros.
+
+| Responsabilidad Hydra | Implementación |
 | --- | --- |
-| `util.js` | Texto acotado, normalización Unicode, ids, claves locales y pool |
-| `catalog.js` | Catálogo original y referencias de episodios |
-| `settings.js` | Lectura, validación, fuentes manuales y orígenes explícitos |
-| `shield.js` | Admisión HTTPS/DNS, allowlist, formatos y validación estructural |
-| `core.js` | Inicio de invocación e invalidación cuando cambian ajustes |
-| `network.js` | Semaphore global, timeout nativo, peticiones manuales y retry acotado |
-| `health.js` | Estados, circuit breaker, prueba gradual y cuarentena |
-| `cache.js` | LRU, TTL, single-flight y pequeños estados persistentes |
-| `connectors.js` | Blender local, fuentes manuales y catálogo autorizado remoto |
-| `fusion.js` | Recogida simultánea, búsqueda y deduplicación |
-| `resolver.js` | Copias HTTPS/HLS, consultas opcionales Blender y recuperación |
-| `vision.js` | Metadatos técnicos de fuente y estadísticas nativas |
-| `tracks.js` | Audio y subtítulos con asociación y preferencias |
-| `cineinfo.js` | Enriquecimiento optativo, validación y saneamiento |
-| `content.js` | Categorías reales, tarjetas, paginación y alternativas fusionadas |
-| `ui.js` | Panel CineInfo/técnica/fuentes adaptado por Kino |
-| `diagnostics.js` | Errores locales sanitizados y estado de recursos |
-| `plugin.js` | Únicos puntos de entrada públicos |
+| CORE | core.js, util.js, plugin.js: inicio por invocación, huella de ajustes, presupuestos, frontera de exports |
+| SHIELD | shield.js: admisión HTTPS, hosts explícitos, estructura JSON, exclusión de credenciales/protocolos privados, formatos |
+| FUSION | fusion.js, connectors.js, catalog-json.js: carga aislada, ranking, deduplicación conservadora, catálogo autorizado |
+| HEALTH | health.js: circuito persistente acotado, cuarentena, prueba de recuperación única, señales de playback separadas |
+| RESOLVER | resolver.js: fuentes declaradas, calidad, caducidad, refresco, HEAD opcional y alternativas por ref |
+| VISION | vision.js: datos declarados por proveedor y datos del reproductor; no inferir HDR/códec desde nombres |
+| AUDIO / SUBS | tracks.js: validación de pistas y correspondencia de edición/episodio, prioridad por idioma |
+| CINEINFO | cineinfo.js: datos locales y consulta opcional a mecanismo TMDB de Kino; identidad/año comprobados |
+| CONTENT | catalog.js, artwork.js, content.js: obras oficiales, snapshot de medios e imágenes, categorías disponibles |
+| CACHE | cache.js: LRU temporal, single-flight, copias defensivas e invalidación por configuración |
+| UI | screen.js, ui.js, library.js: pantalla JSON, panel nativo y favoritos/recientes locales |
+| DIAGNOSTICS | diagnostics.js: códigos locales y contadores; sin URLs, tokens, títulos ni identificadores de usuario |
+| UPDATER | scripts/package.py y hashes: instalación manual reproducible; sin actualización automática |
 
-HYDRA AUDIO y SUBS comparten `tracks.js`, pues ambos necesitan el mismo contrato de asociación. HYDRA UPDATER reside en herramientas de publicación (`package.py`, Preflight y rollback), no en un descargador dentro del plugin. Se evita duplicar decisiones de URL, formato y concurrencia.
+## Flujos y límites
 
-## Límites y propiedad de recursos
+`screen()` devuelve un esqueleto o renderiza un modelo ya acotado; el evento reservado `open` carga los datos. Los eventos invocan el núcleo y guardan un modelo de presentación, sin streams ni catálogos completos en estado de pantalla. `detail` abre una ruta; Back usa pop/cierre de Kino. `go.play` delega reproducción/episodios al host. Las tarjetas poseen claves distintas por carrusel para permitir que una obra aparezca en favoritos y recientes.
 
-- Dos solicitudes simultáneas por defecto; ajuste de 1 a 3, por debajo del máximo nativo de 6.
-- Dos operaciones activas por host (una con límite global 1), hasta 32 en cola. La cola busca otro host admisible sin bloquearlo detrás de un host ocupado; libera sus contadores antes de resolver/rechazar al consumidor.
-- `hBegin` crea y pasa un presupuesto explícito: 12 intentos HTTP y ventana de admisión de 12 s, 15 s para `resolve`. Cada intento/retry consume una unidad; el timeout nativo se reduce al tiempo restante. Presupuesto por invocación, transporte/cuotas globales al sandbox.
-- Timeout nativo de hasta 3000 ms por solicitud; un retry como máximo para fallo de red/timeout/5xx, espera de 200 ms con fórmula exponencial acotada. 403, 404 y 429 no se reintentan en esa llamada.
-- `search` consulta como máximo el catálogo configurado; la navegación local no pide metadatos por título. No hay un fetch por cada tarjeta.
-- Caché de 262144 bytes serializados, hasta 40 entradas; una entrada no ocupa más del 75% del presupuesto. TTL configurable: 0/5/15/60 minutos. El exceso se sirve sin retener. Este presupuesto no es una medición de RAM total.
-- Hasta 300 títulos y 500 episodios en el catálogo remoto; fuentes manuales mantienen el límite de 20+20. Página de 12, nueve copias como máximo, 12 pistas externas.
-- Límite previo a JSON: 262144 caracteres / 524288 bytes. API 9 recibe el cuerpo después del límite nativo de descarga de 5 MB: no hay streaming de JSON ni `maxBytes` de API 14. Dos respuestas pueden coexistir; no se asegura que solo se descarguen 512 KB.
-- La caché multimedia no guarda videos. Los registros (40 entradas) y el breaker se guardan en `kino.storage`; URLs, títulos, búsquedas y pistas no se persisten allí.
+Páginas de 12, carruseles de 6–8, texto y URLs de imagen limitados, modelo de presentación objetivo ≤50000 bytes. En las 76 comprobaciones SDK se midieron hasta 156 nodos y 6473 bytes de estado frente a límites oficiales 600 nodos, profundidad 10 y 65536 bytes. Una prueba sintética adicional tensiona el estado con metadatos largos. No demuestra FPS ni foco nativo.
 
-Con caché desactivada tampoco se retienen los vínculos entre fuentes fusionadas: la referencia primaria sigue resolviendo y conserva las alternativas de su propio proveedor, pero las alternativas de otros conectores pueden perderse entre búsqueda y reproducción. Es una limitación explícita del modo sin retención, no se oculta una caché para mantenerlas.
+Transporte: 1–3 solicitudes simultáneas globales (2 por defecto), máximo 2 por host, cola 32; cada intento consume presupuesto. Catálogo 12 s, resolver 15 s, cada petición ≤3 s, máximo 12 intentos por operación. Un reintento máximo para network/timeout/500 con espera de 200 ms; 403/404/410/429 no se reintentan automáticamente. La cancelación de transporte pertenece al timeout nativo, no a Promise.race.
 
-La cancelación pertenece al host Kino, que descarta el sandbox. No se usan temporizadores de navegador, AbortController ni carreras de promesas que dejen peticiones huérfanas. No se afirma cancelar segmentos del reproductor desde JavaScript.
+JSON ≤524288 bytes nativos y ≤262144 caracteres; se rechaza `truncated`. LRU: 262144 bytes contabilizados y 40 entradas; la contabilidad no equivale al RSS real del proceso. TTL 0/5/15/60 min. Catálogo máximo 300 obras, colección fusionada máxima 400, máximo 9 referencias/candidatos de reproducción.
 
-La ventana de admisión no garantiza un plazo duro de retorno: las entradas en cola se revisan al liberarse un slot; el puente aplica el timeout y el pool espera los trabajos iniciados. `kino.meta` usa el plazo del host, sin un timeout propio añadido por Hydra; se verifica presupuesto antes/después. La cuota HTTP no cuenta solicitudes internas del reproductor, imágenes o metadatos de Kino. La coalescencia comparte trabajo/presupuesto del primer solicitante, sin alargar su vida por cada consumidor.
+Las copias `copy:<ref>:<huella>` se vuelven a resolver y se exige la huella exacta: no hay sustitución silenciosa por índice. Cada alternativa trae sus propias pistas. La salud de playback no abre el circuito de red y el éxito de red no borra fallos de reproducción.
 
-Al fallar un trabajador, `hPool` detiene asignaciones nuevas y espera los ya iniciados. Un conector verifica configuración y generación de estado antes de aceptar resultados o registrar salud. Cambiar ajustes impide nuevos intentos del presupuesto antiguo; no se afirma abortar físicamente una petición ya enviada.
+El estado persistente contiene códigos de salud, hasta 40 registros, hasta 80 IDs favoritos y 24 IDs recientes. Preferencias y URLs que configura el usuario permanecen en ajustes de Kino. No se añade permiso de biblioteca global ni sincronización por usuario.
 
-La fusión procesa primero elementos identificados y mantiene candidatos, IDs acumulados y año conocido. La ambigüedad se conserva separada. Mantiene primera referencia/orden y no muta entradas: puede mostrar dos tarjetas antes que asociar obras equivocadas.
+## Delta vigente 0.6.1
 
-## Contrato de extensión
+Módulo nuevo context.js y campo backup de authorizedHosts: - Hasta dos espejos autorizados del mismo catálogo JSON. En «Servidores autorizados» se indica el origen y opcionalmente su URL de respaldo. Si falla el catálogo principal con error recuperable, se consulta el espejo en orden, dentro del mismo presupuesto. No hay solicitudes adicionales si el principal funciona.
+- Los IDs mantienen el namespace del catálogo principal. Los espejos deben representar las mismas obras, IDs, montajes y episodios. No son proveedores independientes ni equivalen a integrar sitios de Xuper.
+- Las redirecciones/infracciones de seguridad interrumpen el flujo y mantienen la cuarentena; no se usa otro origen para eludirla. Solo se aceptan espejos HTTPS del origen configurado, máximo dos. Comparten la salud del conector catalog; salud individual por espejo queda pendiente.
+- Créditos propios de reparto, personajes, canciones y artistas aportados por un catálogo autorizado mediante `cineInfo`. Se informa procedencia y que no hay verificación independiente.
+- Intervalos temporales opcionales, con contentId, edición exacta y temporada/episodio cuando corresponde. La posición procede de `positionMs` de Kino al abrir/actualizar el panel. Intervalos [startMs,endMs), hasta 100; IDs de personas/canciones tienen que existir en los créditos. Sin edición exacta solo se admiten créditos generales.
+- El panel lee caché local, no descarga información ni envía progreso. No reconoce rostros/música ni consulta actores por minuto en TMDB. No hay datos por escena de películas reales incluidos: el ejemplo se etiqueta ficticio y debe sustituirse por créditos y tiempos documentados.
 
-Para añadir un proveedor: implementar un conector en código fuente revisable, declarar sus dominios, normalizar al modelo existente, aportar licencia/origen, ejecutar fallos simulados y pruebas reales, y actualizar el inventario. El JSON configura datos; no registra código ejecutable ni evade la revisión del conector.
+
+## Delta vigente 0.6.2
+
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

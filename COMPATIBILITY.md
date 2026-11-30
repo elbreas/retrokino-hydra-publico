@@ -1,32 +1,35 @@
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
+
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
+
 # Compatibilidad
 
-| Evidencia | Resultado / alcance |
+| Función / contrato | Estado |
 | --- | --- |
-| Plataforma declarada por el usuario | KinoTV 0.9.93 build 1309; móvil y Android TV como objetivos |
-| APK realmente adjunta | 0.9.93 build 1302, paquete `com.arkiv.player.light`, ARM64-v8a |
-| Android mínimo de esa APK | API 24 / Android 7.0, leído de AndroidManifest binario |
-| API del plugin | 9; justificada por `panel`, eventos de reproducción y metadatos por título |
-| Mínimo documentado para API 9 | Kino 0.9.55 |
-| Mínimo documentado para importar `.kinoplugin` | Kino 0.9.74 |
-| SDK fijado | Commit en `evidence/upstream-pins.json`; validador y sandbox ejecutados |
-| Prueba física | Pendiente: no hay ADB ni dispositivo/emulador Android conectado en este entorno |
+| Objetivo KinoTV 0.9.93 (1309) móvil y TV | Pendiente de validación física de 0.6.0 |
+| Perfil API 19 | Manifiesto y salidas verificados con SDK fijado; documentación desde Kino 0.9.81 |
+| Pantallas básicas | API 14; se usa 19 por mergeWithKinoBar y Scaffold.onBack |
+| kino.fetch.maxBytes / truncated | API 14; disponible en perfil 19, probado con fixtures |
+| Fichas y rutas, menú, búsqueda, formularios nativos | Verificados como JSON en sandbox; render Flutter pendiente |
+| home/browse/search/details/episodes/resolve/channels/panel | 28 comprobaciones SDK del perfil clásico; fallback conservado |
+| Un .kinoplugin | ZIP con cuatro entradas; Preflight y metadatos/hash verificados |
+| Preferencias y almacenamiento local | APIs de Kino; persistencia/reinicio real por probar |
+| Subtítulos SRT/VTT, audio externo, HLS/MP4/WebM admitidos | Validación de contrato; soporte efectivo depende de decodificador/servidor |
+| HDR10+/Dolby Vision/AV1/HEVC por dispositivo | No se garantiza; no hay detección nativa de capacidades implementada |
+| TMDB de Kino opcional | No implica fuente de películas; sin credenciales propias compartidas |
+| Comunicación con plugins y bibliotecas globales | No solicitadas ni implementadas |
+| Pantallas/paneles/temas | Pantalla y panel propios; no tema global ni reemplazo del reproductor |
+| Torcino/externalResolve/browser/jobs/identity | Ausentes en manifiesto y runtime |
+| Tienda privada y firma de actualización | No implementadas; instalación manual |
 
-Se analizó la APK sin modificarla ni instalarla. Sus servicios exportados no se consideran vulnerables solo por estar exportados. El inventario estático no sustituye un análisis de permisos de cada llamada Binder.
+No elevar API a 30 por imitar Xuper. API 19 tiene una necesidad concreta de interfaz. Para instalaciones antiguas se conserva el paquete 0.5.1 API 9 como rollback; no se afirma que acepte las nuevas pantallas. `enhancements` no se usa en este perfil.
 
-## Funciones usadas y alternativas
+Contrato y SDK: commits en evidence/upstream-pins.json. Fuentes oficiales: https://kinotvapp.github.io/kino-plugins/manifest/ , https://kinotvapp.github.io/kino-plugins/screens/ , https://kinotvapp.github.io/kino-plugins/kino-api/ . Sus textos fijados, junto al SDK externo, sustentan el mínimo; no sustituyen las pruebas del APK exacto.
 
-- `details`: API 8; sigue disponible. `panel` eleva el mínimo a 9 y no se exige para obtener una URL de reproducción.
-- `kino.storage`, `kino.config`, `kino.fetch`, `kino.sleep`: empleados conforme al contrato. No existen setters de configuración en el plugin; las preferencias las guarda el formulario de Kino.
-- `kino.meta`: se comprueba su existencia. Consulta por título únicamente cuando `kino.meta.byTitle === true`; si falta, continúan la ficha local y la reproducción.
-- `media`: información técnica declarada por proveedor; no acredita que el dispositivo decodifique el archivo. La pestaña Técnica usa `context.stats` cuando existe.
-- Audio/SRT/VTT: forma de Stream validada; decodificación, selección nativa y sincronización pendientes de prueba física.
-- UI: sección, categorías y panel nativos. Foco, tamaño y desplazamiento quedan a cargo de Kino; no se ha medido una experiencia real de mando.
-- No se declaran `screen`/library API 14, `pluginStore` API 15, protocolo API 20 ni files API 21. Las funciones adicionales que exigirían esos permisos se documentan como pendientes.
-- Exportar un diagnóstico a un archivo desde el dispositivo exigiría una solución nativa/permiso adicional; se ofrece diagnóstico local sin inventar soporte de archivo en API 9.
-- El formato instalado tiene exactamente manifiesto, entry, icono y `kino-export.json`; el source ZIP lleva la documentación y no se importa como plugin.
+## Delta vigente 0.6.1
 
-## Límites verificados
+Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
 
-Manifiesto <=16 KiB, entry <=1 MiB, icono <=128 KiB, paquete <=8 MiB. Doce ajustes con valor; listas de hasta cuatro campos. Panel con tres pestañas y contenido acotado. Sin imports en el entry, sin globales exclusivos de Node/navegador en runtime. El SDK es V8 adaptado: no reproduce los límites reales de memoria/pila ni certifica QuickJS en esa APK.
+## Delta vigente 0.6.2
 
-La revisión 0.5.1 conserva API 9. Los presupuestos son propios para `kino.fetch`: timeout nativo reducido a 1–3000 ms y cuotas de admisión. No añade un argumento timeout inexistente a `kino.meta` ni promete cancelar segmentos del reproductor. Las series de catálogo deben aportar 1–300 episodios (máximo 500 total); no se aceptan episodios huérfanos. No cambia la forma instalable ni los permisos.
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

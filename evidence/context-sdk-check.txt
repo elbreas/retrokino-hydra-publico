@@ -1,0 +1,1 @@
+4 contextual panels validated; zero panel fetches.

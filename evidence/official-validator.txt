@@ -1,0 +1,6 @@
+Consent sheet:
+  · Se conectará a los servidores que escribas en su configuración
+  · Agrega canales en vivo a la pestaña En vivo
+· No aparecerá en la búsqueda de Kino
+· apiVersion 19: needs Kino 0.9.81 or later; older versions refuse it with "This plugin needs a newer version of Kino"
+✓ Kino would accept this plugin

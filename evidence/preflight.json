@@ -1,0 +1,29 @@
+{
+  "sha256": "2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407",
+  "sizeBytes": 41620,
+  "errors": [],
+  "warnings": [
+    "Paquete local sin firma de autor. SHA-256 solo comprueba integridad."
+  ],
+  "manifest": {
+    "id": "retrokino-hydra",
+    "version": "0.6.2",
+    "apiVersion": 19,
+    "hosts": [
+      "video.blender.org",
+      "upload.wikimedia.org",
+      "images-assets.nasa.gov"
+    ],
+    "capabilities": [
+      "home",
+      "browse",
+      "search",
+      "episodes",
+      "resolve",
+      "channels",
+      "scopedSearch",
+      "screen"
+    ]
+  },
+  "files": 4
+}

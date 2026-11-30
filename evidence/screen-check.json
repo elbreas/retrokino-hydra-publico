@@ -1,0 +1,644 @@
+{
+  "sandboxed": true,
+  "checks": 94,
+  "outboundFixtureCalls": 0,
+  "results": [
+    {
+      "device": "phone",
+      "name": "first-loading",
+      "type": "tree",
+      "nodes": 10,
+      "stateBytes": 21,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "open",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "home",
+      "type": "tree",
+      "nodes": 196,
+      "stateBytes": 8217,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "movies-page-1",
+      "type": "tree",
+      "nodes": 110,
+      "stateBytes": 4394,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "page",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "movies-page-2",
+      "type": "tree",
+      "nodes": 86,
+      "stateBytes": 4584,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "series",
+      "type": "tree",
+      "nodes": 22,
+      "stateBytes": 966,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "series-detail",
+      "type": "tree",
+      "nodes": 18,
+      "stateBytes": 1638,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "play",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "movie-detail",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 8765,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "favorite",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "favorite-added",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 9116,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "sourcesFor",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "source-selector",
+      "type": "tree",
+      "nodes": 23,
+      "stateBytes": 9522,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "playCopy",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "reload",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "detail-reloaded",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 9116,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "saved",
+      "type": "tree",
+      "nodes": 22,
+      "stateBytes": 1520,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "source-settings",
+      "type": "tree",
+      "nodes": 31,
+      "stateBytes": 1522,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "searchOpen",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "empty-search",
+      "type": "tree",
+      "nodes": 14,
+      "stateBytes": 1587,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "search-results",
+      "type": "tree",
+      "nodes": 27,
+      "stateBytes": 1679,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "empty-results",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 1429,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "searchOpen",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nasa-search",
+      "type": "tree",
+      "nodes": 27,
+      "stateBytes": 2481,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nasa-detail",
+      "type": "tree",
+      "nodes": 14,
+      "stateBytes": 4038,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "sourcesFor",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "nasa-copies",
+      "type": "tree",
+      "nodes": 21,
+      "stateBytes": 4478,
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "playCopy",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "reload",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "phone",
+      "name": "play",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "first-loading",
+      "type": "tree",
+      "nodes": 10,
+      "stateBytes": 21,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "open",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "home",
+      "type": "tree",
+      "nodes": 210,
+      "stateBytes": 8568,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "movies-page-1",
+      "type": "tree",
+      "nodes": 110,
+      "stateBytes": 4394,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "page",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "movies-page-2",
+      "type": "tree",
+      "nodes": 86,
+      "stateBytes": 4584,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "series",
+      "type": "tree",
+      "nodes": 22,
+      "stateBytes": 966,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "series-detail",
+      "type": "tree",
+      "nodes": 18,
+      "stateBytes": 1638,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "play",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "movie-detail",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 9116,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "favorite",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "favorite-added",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 8765,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "sourcesFor",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "source-selector",
+      "type": "tree",
+      "nodes": 23,
+      "stateBytes": 9171,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "playCopy",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "reload",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "detail-reloaded",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 8765,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "saved",
+      "type": "tree",
+      "nodes": 10,
+      "stateBytes": 1225,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "source-settings",
+      "type": "tree",
+      "nodes": 31,
+      "stateBytes": 1227,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "searchOpen",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "empty-search",
+      "type": "tree",
+      "nodes": 14,
+      "stateBytes": 1292,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "search-results",
+      "type": "tree",
+      "nodes": 27,
+      "stateBytes": 1679,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "empty-results",
+      "type": "tree",
+      "nodes": 15,
+      "stateBytes": 1429,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nav",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "searchOpen",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "search",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nasa-search",
+      "type": "tree",
+      "nodes": 27,
+      "stateBytes": 2481,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "detail",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nasa-detail",
+      "type": "tree",
+      "nodes": 14,
+      "stateBytes": 4038,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "sourcesFor",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "nasa-copies",
+      "type": "tree",
+      "nodes": 21,
+      "stateBytes": 4478,
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "playCopy",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "back",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "reload",
+      "type": "answer",
+      "drops": []
+    },
+    {
+      "device": "tv",
+      "name": "play",
+      "type": "answer",
+      "drops": []
+    }
+  ],
+  "limitations": "SDK V8/JSON validation and state transitions; not native Flutter rendering, Android decoder or physical D-pad tests."
+}

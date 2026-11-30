@@ -1,3 +1,4 @@
-6964a5ceb68903893aef200baa92ad5c272bf72527b677e5ab7d29e6f34115e2  retrokino-hydra-0.5.1.kinoplugin
-b816a43266f31a8d546256949e8daf758dc4e7266c1bcaeb6640edd1e7f6a6a5  retrokino-hydra-0.5.1-source.zip
-142a2054da8dde930c55b6f6148eb8d83f8574a796789426dfbab6c54dd816ec  retrokino-hydra-0.5.0-original-backup.zip
+2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407  retrokino-hydra-0.6.2.kinoplugin
+d7d53bd5467bea495458b3f2d0bfc90ea9241602ad7efb371a31a57b6635a544  plugin.js
+789f951fbba8e97d652e7b18d5cb3244ee57d5fcbe652b29ac2f79a24383cabd  kino-plugin.json
+7e692c017b2b83ee469c681b8220b8256d925f1bf7bab3f96b3a544f3af13403  icon.png

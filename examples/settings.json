@@ -1,0 +1,15 @@
+{
+  "catalogUrl": "https://catalog.example.org/hydra.json",
+  "authorizedHosts": [
+    {
+      "url": "https://media.example.org/"
+    }
+  ],
+  "audioLanguage": "es-419",
+  "subtitleLanguage": "es-419",
+  "metadataEnabled": false,
+  "networkMetadata": false,
+  "verifyStreams": false,
+  "cacheMinutes": "15",
+  "concurrency": "2"
+}

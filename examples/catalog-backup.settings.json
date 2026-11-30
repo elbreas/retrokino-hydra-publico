@@ -1,0 +1,12 @@
+{
+  "catalogUrl": "https://principal.example.org/catalog.json",
+  "authorizedHosts": [
+    {
+      "url": "https://media.example.org/"
+    },
+    {
+      "url": "https://respaldo.example.org/",
+      "backup": "https://respaldo.example.org/catalog.json"
+    }
+  ]
+}

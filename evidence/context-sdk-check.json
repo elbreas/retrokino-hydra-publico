@@ -1,0 +1,7 @@
+{
+  "checks": 4,
+  "sandboxed": true,
+  "fixtureFetches": 1,
+  "panelFetches": 0,
+  "limitations": "Synthetic provider credits and time intervals, not verified film credits or native Android."
+}

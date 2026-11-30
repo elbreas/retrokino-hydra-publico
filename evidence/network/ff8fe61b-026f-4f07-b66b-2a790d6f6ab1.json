@@ -1,0 +1,328 @@
+{
+  "id": 24061,
+  "uuid": "ff8fe61b-026f-4f07-b66b-2a790d6f6ab1",
+  "shortUUID": "xymLD6rkpHNug3fzzMyhmZ",
+  "url": "https://video.blender.org/videos/watch/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1",
+  "name": "Coffee Run - Blender Open Movie",
+  "category": {
+    "id": 10,
+    "label": "Entertainment"
+  },
+  "licence": {
+    "id": null,
+    "label": "Unknown"
+  },
+  "language": {
+    "id": null,
+    "label": "Unknown"
+  },
+  "privacy": {
+    "id": 1,
+    "label": "Public"
+  },
+  "nsfw": false,
+  "nsfwFlags": 0,
+  "nsfwSummary": null,
+  "truncatedDescription": "Fueled by caffeine, a young woman runs through the bittersweet memories of her past relationship. Get the production files, assets, tutorials and exclusive making-of videos by joining Blender Cloud at https://cloud.blender.org/p/coffee-run\r\n\r\nFoll...",
+  "description": "Fueled by caffeine, a young woman runs through the bittersweet memories of her past relationship. Get the production files, assets, tutorials and exclusive making-of videos by joining Blender Cloud at https://cloud.blender.org/p/coffee-run\r\n\r\nFollow Blender Cloud\r\n* Twitter: https://twitter.com/blender_cloud\r\n* Facebook: https://www.facebook.com/BlenderCloudOfficial/\r\n\r\nFollow Blender\r\n* Twitter: https://twitter.com/blender_org\r\n* Instagram: https://instagram.com/blender.official\r\n* Facebook: https://www.facebook.com/YourOwn3DSoftware/",
+  "isLocal": true,
+  "duration": 184,
+  "aspectRatio": null,
+  "views": 1811,
+  "viewers": 0,
+  "downloads": 31782,
+  "likes": 17,
+  "dislikes": 1,
+  "thumbnailPath": "/lazy-static/thumbnails/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1.jpg",
+  "previewPath": "/lazy-static/thumbnails/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1.jpg",
+  "thumbnails": [
+    {
+      "height": 110,
+      "width": 200,
+      "aspectRatio": "16:9",
+      "fileUrl": "https://video.blender.org/lazy-static/thumbnails/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1.jpg"
+    }
+  ],
+  "embedPath": "/videos/embed/xymLD6rkpHNug3fzzMyhmZ",
+  "createdAt": "2020-05-29T18:13:09.039Z",
+  "updatedAt": "2026-11-30T04:32:18.996Z",
+  "publishedAt": "2020-05-29T19:53:52.029Z",
+  "originallyPublishedAt": null,
+  "isLive": false,
+  "account": {
+    "url": "https://video.blender.org/accounts/blender",
+    "name": "blender",
+    "host": "video.blender.org",
+    "avatars": [
+      {
+        "height": 48,
+        "width": 48,
+        "path": "/lazy-static/avatars/d81f71c9-cdd8-4c61-a0dd-75a9dfad8dc1.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/d81f71c9-cdd8-4c61-a0dd-75a9dfad8dc1.png",
+        "createdAt": "2026-05-24T11:32:01.734Z",
+        "updatedAt": "2026-05-24T11:32:01.734Z"
+      },
+      {
+        "height": 120,
+        "width": 120,
+        "path": "/lazy-static/avatars/07965da7-5723-40d6-9a61-c034d6ebeabd.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/07965da7-5723-40d6-9a61-c034d6ebeabd.png",
+        "createdAt": "2026-05-24T11:32:01.730Z",
+        "updatedAt": "2026-05-24T11:32:01.730Z"
+      },
+      {
+        "height": 600,
+        "width": 600,
+        "path": "/lazy-static/avatars/1485e2e7-71d0-4e6a-b56d-bf46b2ec40de.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/1485e2e7-71d0-4e6a-b56d-bf46b2ec40de.png",
+        "createdAt": "2026-05-24T11:32:01.724Z",
+        "updatedAt": "2026-05-24T11:32:01.724Z"
+      },
+      {
+        "height": 1500,
+        "width": 1500,
+        "path": "/lazy-static/avatars/b4d1c81e-bded-45e2-a569-413d391cdd82.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/b4d1c81e-bded-45e2-a569-413d391cdd82.png",
+        "createdAt": "2026-05-24T11:32:01.719Z",
+        "updatedAt": "2026-05-24T11:32:01.719Z"
+      }
+    ],
+    "id": 6,
+    "hostRedundancyAllowed": false,
+    "followingCount": 1,
+    "followersCount": 6401,
+    "createdAt": "2018-10-24T14:55:59.623Z",
+    "displayName": "Blender",
+    "description": "Blender is the free and open source 3D creation suite. \n\nIt supports the entirety of the 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing and motion tracking, even video editing and game creation.  \n\nBlender is well suited to individuals and small studios who benefit from its unified pipeline and responsive development process.",
+    "updatedAt": "2022-12-19T21:05:12.414Z",
+    "userId": 4
+  },
+  "channel": {
+    "url": "https://video.blender.org/video-channels/blender_open_movies",
+    "name": "blender_open_movies",
+    "host": "video.blender.org",
+    "avatars": [
+      {
+        "height": 48,
+        "width": 48,
+        "path": "/lazy-static/avatars/f79d3ae7-86a8-4705-a9cf-75652312ed20.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/f79d3ae7-86a8-4705-a9cf-75652312ed20.png",
+        "createdAt": "2026-06-04T09:58:19.748Z",
+        "updatedAt": "2026-06-04T09:58:19.748Z"
+      },
+      {
+        "height": 120,
+        "width": 120,
+        "path": "/lazy-static/avatars/df50b04c-67e0-4317-822a-be1f1a2d85d3.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/df50b04c-67e0-4317-822a-be1f1a2d85d3.png",
+        "createdAt": "2026-06-04T09:58:19.735Z",
+        "updatedAt": "2026-06-04T09:58:19.735Z"
+      },
+      {
+        "height": 600,
+        "width": 600,
+        "path": "/lazy-static/avatars/0001ea1f-7c7b-45b3-8a15-004c6d0713bb.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/0001ea1f-7c7b-45b3-8a15-004c6d0713bb.png",
+        "createdAt": "2026-06-04T09:58:19.728Z",
+        "updatedAt": "2026-06-04T09:58:19.728Z"
+      },
+      {
+        "height": 1500,
+        "width": 1500,
+        "path": "/lazy-static/avatars/2676b86b-94a3-4692-9601-f4e41dcbf72f.png",
+        "fileUrl": "https://video.blender.org/lazy-static/avatars/2676b86b-94a3-4692-9601-f4e41dcbf72f.png",
+        "createdAt": "2026-06-04T09:58:19.710Z",
+        "updatedAt": "2026-06-04T09:58:19.710Z"
+      }
+    ],
+    "id": 9,
+    "hostRedundancyAllowed": false,
+    "followingCount": 0,
+    "followersCount": 498,
+    "createdAt": "2018-10-25T13:08:22.385Z",
+    "banners": [],
+    "displayName": "Blender Open Movies",
+    "description": "Official PeerTube channel with all iconic Blender Open Movies and behind-the-scenes content.\n\n**The Freedom to Create**",
+    "support": "Join the [Blender Development Fund](https://fund.blender.org/) and become a [Blender Studio subscriber](https://studio.blender.org/join).",
+    "publicEmail": null,
+    "isLocal": true,
+    "updatedAt": "2026-09-14T14:42:23.068Z",
+    "ownerAccount": {
+      "url": "https://video.blender.org/accounts/blender",
+      "name": "blender",
+      "host": "video.blender.org",
+      "avatars": [
+        {
+          "height": 48,
+          "width": 48,
+          "path": "/lazy-static/avatars/d81f71c9-cdd8-4c61-a0dd-75a9dfad8dc1.png",
+          "fileUrl": "https://video.blender.org/lazy-static/avatars/d81f71c9-cdd8-4c61-a0dd-75a9dfad8dc1.png",
+          "createdAt": "2026-05-24T11:32:01.734Z",
+          "updatedAt": "2026-05-24T11:32:01.734Z"
+        },
+        {
+          "height": 120,
+          "width": 120,
+          "path": "/lazy-static/avatars/07965da7-5723-40d6-9a61-c034d6ebeabd.png",
+          "fileUrl": "https://video.blender.org/lazy-static/avatars/07965da7-5723-40d6-9a61-c034d6ebeabd.png",
+          "createdAt": "2026-05-24T11:32:01.730Z",
+          "updatedAt": "2026-05-24T11:32:01.730Z"
+        },
+        {
+          "height": 600,
+          "width": 600,
+          "path": "/lazy-static/avatars/1485e2e7-71d0-4e6a-b56d-bf46b2ec40de.png",
+          "fileUrl": "https://video.blender.org/lazy-static/avatars/1485e2e7-71d0-4e6a-b56d-bf46b2ec40de.png",
+          "createdAt": "2026-05-24T11:32:01.724Z",
+          "updatedAt": "2026-05-24T11:32:01.724Z"
+        },
+        {
+          "height": 1500,
+          "width": 1500,
+          "path": "/lazy-static/avatars/b4d1c81e-bded-45e2-a569-413d391cdd82.png",
+          "fileUrl": "https://video.blender.org/lazy-static/avatars/b4d1c81e-bded-45e2-a569-413d391cdd82.png",
+          "createdAt": "2026-05-24T11:32:01.719Z",
+          "updatedAt": "2026-05-24T11:32:01.719Z"
+        }
+      ],
+      "id": 6,
+      "hostRedundancyAllowed": false,
+      "followingCount": 1,
+      "followersCount": 6401,
+      "createdAt": "2018-10-24T14:55:59.623Z",
+      "displayName": "Blender",
+      "description": "Blender is the free and open source 3D creation suite. \n\nIt supports the entirety of the 3D pipeline—modeling, rigging, animation, simulation, rendering, compositing and motion tracking, even video editing and game creation.  \n\nBlender is well suited to individuals and small studios who benefit from its unified pipeline and responsive development process.",
+      "updatedAt": "2022-12-19T21:05:12.414Z",
+      "userId": 4
+    }
+  },
+  "comments": 2,
+  "blacklisted": false,
+  "blacklistedReason": null,
+  "streamingPlaylists": [],
+  "files": [
+    {
+      "id": 570852,
+      "resolution": {
+        "id": 804,
+        "label": "1080p"
+      },
+      "width": 1920,
+      "height": 804,
+      "size": 42603365,
+      "fps": 24,
+      "torrentUrl": "https://video.blender.org/lazy-static/torrents/803b02b2-a69b-42fb-9801-0cdd11a2de5f-804.torrent",
+      "torrentDownloadUrl": "https://video.blender.org/download/torrents/803b02b2-a69b-42fb-9801-0cdd11a2de5f-804.torrent",
+      "fileUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4",
+      "fileDownloadUrl": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-804.mp4",
+      "metadataUrl": "https://video.blender.org/api/v1/videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1/metadata/570852",
+      "hasAudio": true,
+      "hasVideo": true,
+      "storage": 1
+    },
+    {
+      "id": 570859,
+      "resolution": {
+        "id": 720,
+        "label": "720p"
+      },
+      "width": 1718,
+      "height": 720,
+      "size": 38989727,
+      "fps": 24,
+      "torrentUrl": "https://video.blender.org/lazy-static/torrents/b8460843-51ce-476d-be66-c62ca6ceb208-720.torrent",
+      "torrentDownloadUrl": "https://video.blender.org/download/torrents/b8460843-51ce-476d-be66-c62ca6ceb208-720.torrent",
+      "fileUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4",
+      "fileDownloadUrl": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-720.mp4",
+      "metadataUrl": "https://video.blender.org/api/v1/videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1/metadata/570859",
+      "hasAudio": true,
+      "hasVideo": true,
+      "storage": 1
+    },
+    {
+      "id": 570857,
+      "resolution": {
+        "id": 480,
+        "label": "480p"
+      },
+      "width": 1146,
+      "height": 480,
+      "size": 22518840,
+      "fps": 24,
+      "torrentUrl": "https://video.blender.org/lazy-static/torrents/46902cda-8403-45e3-9899-9af6e4e11519-480.torrent",
+      "torrentDownloadUrl": "https://video.blender.org/download/torrents/46902cda-8403-45e3-9899-9af6e4e11519-480.torrent",
+      "fileUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480.mp4",
+      "fileDownloadUrl": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-480.mp4",
+      "metadataUrl": "https://video.blender.org/api/v1/videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1/metadata/570857",
+      "hasAudio": true,
+      "hasVideo": true,
+      "storage": 1
+    },
+    {
+      "id": 570858,
+      "resolution": {
+        "id": 360,
+        "label": "360p"
+      },
+      "width": 858,
+      "height": 360,
+      "size": 16098946,
+      "fps": 24,
+      "torrentUrl": "https://video.blender.org/lazy-static/torrents/2265e217-4361-4120-a176-18956fa83eae-360.torrent",
+      "torrentDownloadUrl": "https://video.blender.org/download/torrents/2265e217-4361-4120-a176-18956fa83eae-360.torrent",
+      "fileUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-360.mp4",
+      "fileDownloadUrl": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-360.mp4",
+      "metadataUrl": "https://video.blender.org/api/v1/videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1/metadata/570858",
+      "hasAudio": true,
+      "hasVideo": true,
+      "storage": 1
+    },
+    {
+      "id": 570860,
+      "resolution": {
+        "id": 240,
+        "label": "240p"
+      },
+      "width": 572,
+      "height": 240,
+      "size": 10422402,
+      "fps": 24,
+      "torrentUrl": "https://video.blender.org/lazy-static/torrents/fa970aaf-6a09-46fc-8639-ae736d8955a0-240.torrent",
+      "torrentDownloadUrl": "https://video.blender.org/download/torrents/fa970aaf-6a09-46fc-8639-ae736d8955a0-240.torrent",
+      "fileUrl": "https://video.blender.org/object-storage/web_videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-240.mp4",
+      "fileDownloadUrl": "https://video.blender.org/download/web-videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1-240.mp4",
+      "metadataUrl": "https://video.blender.org/api/v1/videos/ff8fe61b-026f-4f07-b66b-2a790d6f6ab1/metadata/570860",
+      "hasAudio": true,
+      "hasVideo": true,
+      "storage": 1
+    }
+  ],
+  "liveSchedules": [],
+  "support": "Join the [Blender Development Fund](https://fund.blender.org/) and become a [Blender Studio subscriber](https://studio.blender.org/join).",
+  "tags": [
+    "animation",
+    "b3d",
+    "blender",
+    "cartoon",
+    "eevee"
+  ],
+  "commentsPolicy": {
+    "id": 1,
+    "label": "Enabled"
+  },
+  "downloadEnabled": true,
+  "waitTranscoding": false,
+  "inputFileUpdatedAt": null,
+  "state": {
+    "id": 1,
+    "label": "Published"
+  },
+  "trackerUrls": [
+    "https://video.blender.org/tracker/announce",
+    "wss://video.blender.org:443/tracker/socket"
+  ],
+  "embedPrivacyPolicy": {
+    "id": 1,
+    "label": "All allowed"
+  }
+}

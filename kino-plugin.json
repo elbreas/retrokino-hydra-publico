@@ -1,14 +1,15 @@
 {
   "id": "retrokino-hydra",
   "name": "RetroKino Hydra",
-  "version": "0.5.1",
-  "apiVersion": 9,
+  "version": "0.6.2",
+  "apiVersion": 19,
   "entry": "plugin.js",
-  "description": "Cine abierto y biblioteca autorizada. Multifuente, diagnóstico local y CineInfo. Alpha; validación física pendiente.",
+  "description": "Thousand Sunny alpha: pantalla propia, cine abierto, biblioteca autorizada y fuentes elegibles.",
   "author": "RetroKino Hydra",
   "hosts": [
     "video.blender.org",
-    "upload.wikimedia.org"
+    "upload.wikimedia.org",
+    "images-assets.nasa.gov"
   ],
   "capabilities": [
     "home",
@@ -17,7 +18,8 @@
     "episodes",
     "resolve",
     "channels",
-    "scopedSearch"
+    "scopedSearch",
+    "screen"
   ],
   "color": "#36D7B7",
   "icon": "icon.png",
@@ -63,10 +65,10 @@
     },
     {
       "key": "networkMetadata",
-      "label": "Consultar calidades al reproducir",
+      "label": "Actualizar fuentes al reproducir",
       "type": "toggle",
       "default": false,
-      "hint": "Opcional: consultas a Blender al reproducir; sin cookies."
+      "hint": "Opcional: consulta calidades y subtítulos actuales de Blender, sin cookies."
     },
     {
       "key": "ownMovies",
@@ -135,8 +137,14 @@
           "label": "Origen HTTPS autorizado",
           "type": "url",
           "required": true
+        },
+        {
+          "key": "backup",
+          "label": "Catálogo espejo HTTPS (opcional)",
+          "type": "url"
         }
-      ]
+      ],
+      "hint": "Hasta dos espejos del mismo catálogo, alojados en el origen indicado."
     },
     {
       "key": "metadataEnabled",
@@ -301,5 +309,15 @@
   "panel": {
     "label": "CineInfo",
     "icon": "info"
+  },
+  "screen": {
+    "label": "Hydra",
+    "icon": "movie",
+    "menuOpens": "screen",
+    "opensFrom": [
+      "menu",
+      "settings"
+    ],
+    "settingsIn": "both"
   }
 }

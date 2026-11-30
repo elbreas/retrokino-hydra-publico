@@ -1,31 +1,33 @@
 # Cambios
 
-## 0.5.1 - alpha privada, 30-11-2026
+## 0.6.2 alpha
 
-- Auditoría REA de nuestra entrada antes/después y regresiones reproducidas contra 0.5.0; sin declarar cobertura semántica completa.
-- Presupuesto compartido por operación: 12 intentos HTTP y ventana de admisión 12 s (15 s para resolver); timeout nativo ajustado al tiempo restante y un retry máximo.
-- Cola de 32 pendientes y hasta dos operaciones por host; respeta el ajuste global 1–3. El pool drena trabajos iniciados tras fallar y deja de programar nuevos.
-- Deduplicación con IDs acumulados, año conocido y separación de candidatos ambiguos, sin mutar entradas.
-- Descarte de respuestas de configuraciones/conectores antiguos; agotar recursos locales no penaliza al proveedor ni bloquea la sonda de recuperación.
-- Single-flight con copias independientes; una sustitución no retenible elimina el valor anterior.
-- CineInfo rechaza IDs/años incompatibles y no consulta episodios como películas. Catálogos rechazan episodios huérfanos y series sin episodios; categorías principales corresponden al tipo real.
-- HEAD opcional recorre copias por tandas hasta hallar alguna comprobable. Errores HTTP o de política nunca equivalen a validación positiva.
-- Contadores locales de solicitudes/cola en el panel. API 9 y perfil de permisos conservados; sin dependencias de ejecución nuevas.
+Fuente NASA con seis documentales oficiales, búsqueda/fichas/carrusel, MP4 alternativos y subtítulos declarados; separación de hosts por proveedor y salud/diagnóstico para NASA. Doce pruebas Node nuevas, seis salidas resolve y 18 transiciones de pantalla adicionales. 19 muestras HTTPS de red.
 
-## 0.5.0 - alpha privada, 30-11-2026
+# Cambios
 
-- Refactorización sobre la base 0.2.0; conservación del id `retrokino-hydra`, seis películas, Caminandes y referencias de fuentes propias.
-- Fuentes en módulos y compilación determinista sin dependencias; entry único legible.
-- Conector explícito JSON schemaVersion 1 para bibliotecas autorizadas. Series/episodios, canales HLS, atribución, licencias, pistas y orígenes permitidos.
-- Búsqueda multifuente con fallos aislados, tildes y alfabetos no latinos, títulos alternativos, corrección limitada y separación de tipos/ediciones.
-- Circuit breaker persistente y pequeño; cuarentena ante cambios de destino y datos peligrosos; desactivación/restablecimiento manuales.
-- Caché LRU en memoria con TTL, presupuesto, supresión de consultas simultáneas e invalidación por ajustes.
-- Preferencias de audio/subtítulos; correspondencia explícita de pistas con contenido y episodio. Sin inferir idiomas inexistentes.
-- CineInfo optativo por la API de Kino, panel API 9 y estadísticas verificables del reproductor; sin inventar información de escenas.
-- Comprobación HEAD opcional de hasta tres copias, alternativas y actualización de referencias caducadas del catálogo.
-- Preflight reforzado: inventario exacto, hashes internos/externos, rutas, tamaños, permisos y estructura.
-- Paquete reproducible, copias originales, evidencia de pruebas y guía de rollback.
+## 0.6.1 alpha
 
-## 0.2.0 - base preservada
+Respaldo de catálogo con dos espejos explícitos; CineInfo con créditos musicales, personajes y tiempos declarados asociados a edición/episodio. Diez regresiones nuevas y cuatro paneles contextuales validados con SDK. Ver UPDATE-0.6.1.md.
 
-Privacy alpha API 8: búsqueda local, catálogo de Blender/Caminandes, fuentes manuales, metadatos opcionales y validación de configuración. Los originales están respaldados sin cambios.
+# Registro de cambios
+
+## 0.6.0 — Thousand Sunny alpha
+
+- Pantalla propia, cinco destinos de navegación, inicio con imágenes, fichas, búsqueda filtrada y paginación.
+- Favoritos y recientes locales con límites y validación; fallo de persistencia comunicado al guardar favoritos.
+- Catálogo abierto ampliado de 6 a 15 películas, conservando referencias anteriores y Caminandes.
+- Snapshot de imágenes y archivos desde API del titular: corregidas URLs que confundían UUID del video con UUID del archivo.
+- Selector de copias con huella de URL: si la copia desaparece, se informa en vez de reproducir otra por posición.
+- Alternativas diferidas con pistas propias; normalización de referencias de copias para fichas, panel y eventos del reproductor.
+- Separación de fallos de reproducción y circuito de catálogo/red. Una copia fallida no pone en pausa todo el catálogo.
+- API 19 para `AppBar.mergeWithKinoBar` y `Scaffold.onBack`; uso de `kino.fetch.maxBytes`, rechazo de respuestas truncadas, límites de estado y claves únicas en carruseles.
+- 33 nuevos tests Node respecto de 0.5.1, 3 nuevos tests Python, 76 comprobaciones de pantallas. Nuevas mediciones de red y REA, sin afirmar pruebas Android inexistentes.
+
+## 0.5.1 — Base preservada
+
+110 tests Node, 29 Python y 28 salidas verificadas con SDK. Correcciones de identidad/año, invalidación, aislamiento de resultados, presupuestos y transporte. Respaldo completo externo y paquete previo en backup/.
+
+## 0.5.0 y 0.2.0
+
+Antecedentes conservados en respaldos y evidencias históricas; no se reconstruyó el proyecto desde cero. No sumar esos resultados como pruebas nuevas de 0.6.0.

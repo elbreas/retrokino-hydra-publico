@@ -1,38 +1,35 @@
-# Auditoría de Hydra 0.5.1 alpha
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
 
-Fecha: 30-11-2026. Base: fuente funcional 0.5.0, respaldada antes de editar. Se mantuvo `retrokino-hydra`, API 9, catálogo y referencias. Se contrastó con la evidencia REA de Xuper/YojaTV y cinco referencias secundarias; se reimplementaron criterios propios, sin copiar conectores, credenciales o evaluadores de código remoto.
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
 
-## Método y alcance
+# Auditoría y correcciones — 0.6.0 alpha
 
-REA 6.10.1 analizó nuestra entrada instalable y manifiesto antes/después; diez consultas de llamadores sobre funciones exactas corroboran su estructura estática. Se inspeccionaron los 18 módulos y se crearon regresiones dirigidas. Trece casos seleccionados fallaron realmente contra 0.5.0 y pasan en 0.5.1. El detalle de cobertura, hashes, comandos y Evidence IDs está en REA-AUDIT.md y evidence/rea/.
+Auditoría de desarrollo sobre la base 0.5.1 respaldada, fuentes actuales, manifiesto, paquete, SDK y contrato oficial fijados. Se conservan evidencias históricas; no se certifica Android ni todos los componentes de Kino. Xuper y YojaTV se estudiaron con REA previamente; esta iteración analiza nuestro entry de nuevo.
 
-## Hallazgos corregidos
-
-| Problema confirmado | Cambio | Evidencia reproducible |
+| Hallazgo comprobado | Corrección aplicada | Evidencia |
 | --- | --- | --- |
-| `Promise.all` del pool propagaba un fallo dejando otros trabajadores vivos/programando tareas | Detener asignaciones y drenar iniciados antes de rechazar | Regresión de pool con promesa controlada |
-| Consumidores single-flight compartían el objeto cargado | Snapshots independientes por consumidor | Regresión de mutación cruzada |
-| Un reemplazo demasiado grande o TTL cero dejaba un valor anterior | Eliminar entrada anterior antes de decidir admisión | Dos regresiones de reemplazo |
-| Fusión no acumulaba IDs y podía absorber un conflicto posterior | Identidad acumulada y conjuntos de candidatos | Regresión IMDb → TMDB 1 → TMDB 2 |
-| Una entrada sin ID elegía entre obras de igual título/año | Procesar identificadas primero; ambigüedad separada | Regresión de tres obras/candidatos |
-| ID repetido podía unir años incompatibles | Año conocido como restricción de grupo independiente de la tarjeta primaria | Regresión de remake y caso de año primario ausente |
-| CineInfo aceptaba IDs distintos si el título local ya tenía ID | Rechazar conflicto de IDs y año conocido | Regresión de respuesta TMDB equivocada y año diferente |
-| Un episodio podía consultarse a Kino como película | Ficha local para episodio hasta disponer de contrato apropiado | Regresión que exige cero consultas de ese tipo |
-| Respuesta antigua podía afectar salud después de cambiar ajustes/desactivar/restablecer | Comprobar configuración y generación antes de aceptar resultado/error | Regresiones con respuestas diferidas y reset |
-| Agotar presupuesto local podía penalizar proveedor y bloquear recuperación | Códigos locales diferenciados y liberación de sonda sin strike | Regresión de half-open |
-| HEAD examinaba sólo primeras tres copias | Tandas acotadas hasta primera tanda con éxito, dentro del presupuesto | Regresión con cuarta copia válida |
-| Episodio sin serie o serie sin episodios podía anunciarse | Rechazo estructural y categorías principales por tipo | Pruebas de catálogo y etiquetas contradictorias |
+| La base carecía de pantalla propia y arte de las fichas | screen.js y snapshot first-party; fallback nativo preservado | 31 tests Sunny y 76 verificaciones SDK |
+| UUID de videos y archivos distintos; URLs inferidas fallaban | Usar fileUrl de API retenida en artwork.js | Prueba de UUID distinto; 17 medios oficiales 2xx |
+| Una misma obra en dos carruseles repetía key | Prefijo por identidad del carrusel | SDK detectó duplicación; regresión ahora pasa |
+| Espaciados/tamaños fuera de escalas del contrato | Tokens ajustados al SDK | screen-first/second documentan fallos; final cero drops |
+| Alternativas fusionadas podían perder sus pistas | Resolver diferido por ref de cada copia | Regresión con dos proveedores y pistas distintas |
+| Elegir por posición podía reproducir otra copia | Huella estable, resolución exacta y error si desaparece | Selección, caducidad y evento forjado probados |
+| Copia opaca no normalizada en ficha/panel | hContentRef en exports/contextos | Prueba de ficha/panel de copy |
+| Fallos de reproducción podían cerrar el circuito del catálogo | Contadores de playback separados | 5 fallos no bloquean búsqueda; éxitos no borran otro circuito |
+| Favoritos podían aparentar guardarse ante cuota/error | hStorageSet boolean + mensaje de error | Prueba de storage que lanza excepción |
+| Metadatos por título sin año pueden asociar homónimos | Enriquecer por identidad o título con año comprobado | Prueba de HERO sin año; sin reparto inventado |
+| Cambio de ajustes podía dejar vista anterior | Firma de configuración y esqueleto hasta recarga | Prueba de invalidación |
+| Un cuerpo truncado podría ser un prefijo JSON válido | Rechazo explícito de r.truncated | truncated-before falla antes; final 143/143 |
+| Caminandes 1 responde 403 | Nota de disponibilidad pendiente en lista/ficha | Medición real y regresión; no bypass |
 
-## Protección y recursos añadidos
+REA final: 0 errores de sintaxis, semántica unknown, grafo parcial sin truncamiento, 7280 incógnitas; ver REA-AUDIT.md. Los 21 findings de su resumen no son 21 vulnerabilidades verificadas. El examen manual y las pruebas de red/mocks cubren aspectos que REA no modela, especialmente kino.fetch y APIs nativas.
 
-Presupuesto explícito por operación: hasta 12 intentos `kino.fetch`, ventana de admisión 12 s (15 s al resolver), timeout nativo 1–3000 ms ajustado al tiempo restante y como máximo un retry. Cola global hasta 32, concurrencia global 1–3 y por host hasta dos. Se verifican cola llena, espera vencida, slots liberados y ausencia de retry al revocar la configuración. Los contadores del panel no almacenan hosts ni URLs.
+Permanecen abiertos: validación del instalador en build 1309, render/foco real TV, reproducción prolongada/audio/subtítulos en hardware, agotamiento de memoria en TV, cobertura de configuraciones reales autorizadas, auditoría del host y limitaciones HLS/DNS descritas en SECURITY.md. La ampliación autorizada del catálogo no equivale a obtener fuentes comerciales de Xuper.
 
-La ventana no garantiza retorno duro: se espera trabajo ya iniciado y el timeout depende del puente. No se usa una carrera de promesas para fingir cancelación. `kino.meta`, imágenes, segmentos HLS y decodificador pertenecen al host y quedan fuera del contador HTTP. Una llamada a metadatos tiene revisión de presupuesto antes/después, sin inventar un argumento de timeout.
+## Delta vigente 0.6.1
 
-## Lo que no se trasladó
+Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
 
-Telegram obligatorio, reporte remoto/identificadores, aporte de sesiones, hosts `any`, HTTP permisivo, validación optimista de errores y `new Function` con respuestas externas. No se añadió Torcino, navegador, actualización silenciosa ni código de proveedores comunitarios. La ausencia de rutas propias de telemetría no audita la aplicación anfitriona.
+## Delta vigente 0.6.2
 
-## Límites pendientes
-
-Build 1309 y dispositivos móvil/TV sin probar físicamente; APK histórica disponible build 1302. DNS/rebinding, permisos efectivos, redirecciones/segmentos del reproductor, codec/HDR, sincronización de pistas y rendimiento Android pendientes. La disponibilidad de Caminandes 1 sigue sin confirmación nueva: no se repitió la red pública en esta sesión. Firma de autor, tienda privada, nuevos conectores autorizados y paridad amplia siguen pendientes. No se certifica seguridad total ni versión 1.0.
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

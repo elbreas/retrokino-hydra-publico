@@ -1,14 +1,23 @@
-# Instalación y primera prueba
+> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
 
-1. Guarda tu exportación previa de Hydra y anota los ajustes que quieras conservar. El paquete de plugin no contiene ajustes ni contraseñas.
-2. Comprueba el SHA-256 del `.kinoplugin` contra `SHA256SUMS.txt`. Para comprobar también su contenido usa `python3 scripts/hydra_preflight.py <paquete> --sha256 <hash_confiable>`.
-3. En Kino 0.9.93 abre el archivo o elige Plugins > Agregar > Importar plugin desde un archivo. Confirma que el id es `retrokino-hydra`, versión 0.5.1, y revisa la hoja de permisos.
-4. Deja desactivados «Consultar calidades al reproducir», «Enriquecer fichas con Kino» y «Comprobar enlaces antes de reproducir» para la primera prueba. Los valores antiguos podrían persistir: revísalos.
-5. Abre Hydra, busca Sintel, prueba una reproducción y los tres episodios de Caminandes; registra exactamente los fallos. La comprobación HTTP de desarrollo no garantiza que el dispositivo abra cada formato.
-6. Abre CineInfo. «Técnica» debe mostrar solo lo que el reproductor sabe. Activa el enriquecimiento opcional y repite la ficha/panel si deseas metadatos externos.
-7. Añade una fuente propia autorizada o configura el JSON de `examples/`. Los dominios `example.org` son documentación y no un proveedor funcional. Autoriza únicamente servidores reales que controles o cuyo uso tengas permitido.
-8. En una TV con pocos recursos usa concurrencia 1. Completa DEVICE-TESTS.md antes de considerar la instalación validada.
+> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
 
-Si se rechaza la importación, conserva el mensaje exacto y la versión/build de Kino. No compartas URLs con tokens, cookies, contraseñas ni archivos de configuración privados. No desinstales tu versión anterior antes de tener una copia recuperable.
+# Instalación de prueba
 
-El ajuste HEAD es una comprobación adicional que recorre las copias por tandas hasta hallar alguna comprobable. Algunos servidores de descarga firman solicitudes GET y rechazan HEAD con 403 aunque GET funcione; ese ajuste puede reducir la compatibilidad y está desactivado por defecto.
+1. Conserva el instalador 0.5.1 y copia voluntariamente tus ajustes personales a un lugar privado. No se exportan automáticamente.
+2. Descarga **retrokino-hydra-0.6.0.kinoplugin**. El ZIP con source es para desarrollo y respaldo.
+3. En KinoTV 0.9.93 (1309), Plugins → importar archivo local. Revisa permisos; este perfil usa API 19 y no solicita browser, identidad, jobs ni resolutor externo. La etiqueta exacta del menú puede variar.
+4. Abre Hydra desde el menú. Verás un inicio con obras abiertas, carruseles y pestañas. Si acabas de cambiar ajustes, usa recargar para reconstruir la vista.
+5. Prueba Sintel o Charge: abre ficha, elige copia o reproduce. Prueba favoritos; recientes se añade al comenzar realmente según el evento de Kino.
+6. En Fuentes configura únicamente videos propios HTTPS, canales HLS autorizados o catálogo JSON con licencia/procedencia y hosts explícitos. Ver examples/. No introduzcas credenciales compartidas ni enlaces que no controles.
+7. Mantén apagadas las consultas opcionales hasta verificar el funcionamiento básico. Actualizar fuentes añade datos API/captions de Blender; CineInfo usa el mecanismo TMDB de Kino; HEAD opcional no garantiza decodificación.
+
+Si Kino rechaza API/manifiesto o la pantalla falla, guarda el mensaje y vuelve a 0.5.1 (ROLLBACK.md). No renombres el source ZIP ni instales un APK de terceros. Esta alpha necesita validación física en móvil y TV.
+
+## Delta vigente 0.6.1
+
+Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
+
+## Delta vigente 0.6.2
+
+24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.

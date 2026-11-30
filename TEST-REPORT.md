@@ -1,49 +1,27 @@
-# Pruebas de Hydra 0.5.1 alpha
+# Pruebas de 0.6.2 alpha
 
-Fecha: 30-11-2026. Pruebas ejecutadas sobre el código y el paquete entregados; evidencia histórica en baseline-evidence-0.5.0/ no se cuenta como aprobación nueva.
-
-| Grupo ejecutado | Resultado | Alcance |
-| --- | --- | --- |
-| Regresión base antes de editar | 82/82 | Comportamiento existente bajo fixtures |
-| Trece regresiones nuevas contra fuente original 0.5.0 | 13 fallan / 0 pasan | Reproduce los defectos seleccionados; no aprobación |
-| Node final | 110/110, cero omitidas/canceladas | 82 anteriores + 28 casos nuevos; módulos y entry compilado |
-| Python/Preflight | 29/29 | Incluye comparación del paquete 0.5.1 con sus archivos actuales |
-| SDK oficial fijado | 28 controles, sin drops, cero llamadas de red | Manifiesto, outputs, tres pestañas y ajustes con assertions |
-| Compilación | 18 módulos, 59344 bytes; igualdad byte a byte | Entry generado determinista |
-| Empaquetado | Dos ejecuciones con mismo SHA-256 | 25967 bytes; hashes internos/estructura correctos |
-| REA | Dos análisis, diez consultas | JS parseado sin errores; semántica parcial/unknown, no prueba funcional |
-| Red real nueva | No ejecutada | URLs del catálogo no cambiaron; resultados 0.5.0 históricos, no disponibilidad actual |
-| Móvil/TV/QuickJS real | Pendiente | Sin dispositivo conectado ni aprobación implícita |
-
-Son **139 tests automatizados distintos** Node/Python, más 28 controles del SDK. Las repeticiones y consultas REA no se suman como tests nuevos. Los trece fallos iniciales están en evidence/regressions-before.txt; la suite final en evidence/node-tests.txt. Antes de cambiar código se guardó el resultado base de 82 pruebas.
-
-## Nuevas comprobaciones
-
-Drenaje de workers con promesas controladas; snapshots single-flight; sustituciones oversized/TTL cero; acumulación y conflicto de IDs; título/año ambiguo y remake; año conocido conservado; CineInfo con ID/año incompatible; episodio no consultado como película; cambios/reset/desactivación durante trabajo; budget sin strike/sonda retenida; cuota compartida entre hosts; timeout nativo reducido con reloj virtual; cola vencida y sin iniciar fetch; equidad por host; cola llena y limpieza; revocación sin retry ni respuesta aceptada; retry máximo pese a parámetro excesivo; HTTP 401/403/404/410/416/429/500 nunca validado como éxito; cuarta copia disponible; episodio huérfano/serie vacía y categorías por tipo.
-
-Las pruebas anteriores siguen cubriendo JSON inválido, 302 y URL final ajena, límites de cuerpo/profundidad, prototipos, pistas ajenas, caché/cuarentena, 300 títulos y configuración. Reloj virtual, HTTP simulado y promesas controladas son simulaciones ejecutadas realmente en Node, no mediciones de red lenta Android ni cancelación nativa.
-
-## Métricas ejecutadas en este host
-
-Node v24.22.3 Linux x64, V8, HTTP simulado en memoria; evidencia completa en evidence/benchmark.json.
-
-| Medida | Resultado |
+| Ejecución real | Resultado |
 | --- | --- |
-| Importación de módulo | 1,829 ms |
-| 100 búsquedas locales: mediana / p95 | 0,078 / 0,396 ms; cero consultas |
-| Catálogo 300 títulos, primera búsqueda | 21,664 ms |
-| 100 búsquedas calientes: mediana / p95 | 3,854 / 11,222 ms |
-| Lecturas remotas simuladas en toda la secuencia | 1 |
-| Heap antes/después con GC final | 11145560 / 7795432 bytes |
+| Node unitarias/integración/regresión/seguridad | 165/165, cero fallos/omitidas |
+| Python Preflight/manifiesto/paquete | 32/32 |
+| SDK clásico con seis resolves NASA nuevos | 34, cero descartes |
+| SDK pantalla móvil/TV y flujo NASA | 94, cero descartes |
+| SDK panel contextual con datos sintéticos | 4, cero descartes |
+| Validador oficial del manifiesto | Aceptado; API 19 |
+| Empaquetado | Dos ejecuciones idénticas, ver release-checks.json |
 
-Las copias y comprobaciones añaden coste de CPU frente a la base. No se afirma una mejora de velocidad/RAM a partir de mediciones aisladas ni ausencia universal de fugas. Las cuotas serializadas no representan memoria total. No se midieron RSS/CPU Android, calor, decodificación o tiempo hasta video.
+Las 12 pruebas nuevas verifican admisión host/ruta/obra, upgrade HTTPS acotado, límites/rendiciones, ausencia de calidad inferida, subtítulos und/off, búsqueda, carrusel, copias exactas, diagnóstico del plugin compilado e independencia de Blender. Un test inicial comparaba estados de dos instancias distintas (módulos fuente vs bundle): se corrigió para consultar el panel del mismo plugin compilado. No era un fallo confirmado de diagnóstico nativo.
 
-## Reproducir
+Se ajustaron expectativas históricas de recuentos/hosts al nuevo contenido. Máximo medido en las pantallas fixture: 210 nodos y 9522 bytes de estado; límites 600 y 65536. Es validación V8/JSON, no Flutter, D-pad, FPS ni decodificación. El snapshot no provoca fetch JSON durante navegación/búsqueda/resolución por defecto; imágenes y reproducción son conexiones reales del host cuando se usan.
 
-Seguir README: build/check, npm test, package.py, unittest y SDK. Para reproducir los fallos previos, extraer el backup 0.5.0 y ejecutar desde esta fuente:
+## Red nueva NASA
 
-```sh
-HYDRA_TEST_ROOT=/ruta/retrokino-hydra-0.5.0 node --test --test-name-pattern 'regression:' tests/hardening.test.mjs
-```
+Dos consultas de búsqueda y seis manifests oficiales retenidos se usaron para generar seis entradas seleccionadas (sin trailers). Después se ejecutaron 19 GET HTTPS con lectura hasta 1024 bytes: **19/19 2xx**. Seis medios devolvieron 206, Content-Type video/mp4 y firma ftyp; seis imágenes devolvieron JPEG; siete subtítulos respondieron como VTT u octet-stream. La disponibilidad de un SRT no demuestra codificación/sincronía ni idioma.
 
-Debe fallar en los trece casos seleccionados; sin esa variable la suite usa la fuente corregida. El backup original permanece intacto, verificado por SHA-256 en 83 archivos. No promover a estable sin DEVICE-TESTS.md.
+Solo se probó un archivo de reproducción por obra. No se descargaron videos completos ni se probaron todos los renditions, sonido, traducciones, codecs/HDR o velocidad sostenida. No se probaron estos enlaces desde Kino/Chile. Los scripts de red son herramientas opt-in de desarrollo; los datos históricos Blender/Caminandes no se suman como resultados actuales.
+
+## Estática y pendientes
+
+REA sobre el entry/manifiesto exactos actuales: ver REA-AUDIT.md y evidence/rea. No es auditoría semántica total ni certificación. SDK oficial restaurado de kino-plugin-archive commit 2067cd3ca3c28a2fc6a822eb83084de150ccd946; el pin SDK histórico no se pudo recuperar de ese repositorio y no se atribuye la ejecución a él.
+
+Pendientes físicos: importación de 0.6.2 en 0.9.93 (1309), mando y Back, reproducción prolongada, idiomas/subtítulos, persistencia/rollback, RAM/temperatura y fallos de red reales. Proveedores de Xuper/YojaTV siguen sin integrar. Paquete sin firma de autor: SHA-256 demuestra integridad comparada, no identidad.
