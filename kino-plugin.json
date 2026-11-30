@@ -1,0 +1,305 @@
+{
+  "id": "retrokino-hydra",
+  "name": "RetroKino Hydra",
+  "version": "0.5.1",
+  "apiVersion": 9,
+  "entry": "plugin.js",
+  "description": "Cine abierto y biblioteca autorizada. Multifuente, diagnóstico local y CineInfo. Alpha; validación física pendiente.",
+  "author": "RetroKino Hydra",
+  "hosts": [
+    "video.blender.org",
+    "upload.wikimedia.org"
+  ],
+  "capabilities": [
+    "home",
+    "browse",
+    "search",
+    "episodes",
+    "resolve",
+    "channels",
+    "scopedSearch"
+  ],
+  "color": "#36D7B7",
+  "icon": "icon.png",
+  "section": {
+    "label": "Hydra"
+  },
+  "theme": {
+    "accent": "#36D7B7",
+    "onAccent": "#071B19",
+    "background": "#101820",
+    "surface": "#1D2B38",
+    "highlight": "#B9F4E8"
+  },
+  "settings": [
+    {
+      "key": "quality",
+      "label": "Calidad preferida",
+      "type": "select",
+      "default": "720",
+      "options": [
+        {
+          "value": "480",
+          "label": "Preferir 480p"
+        },
+        {
+          "value": "720",
+          "label": "Preferir 720p"
+        },
+        {
+          "value": "1080",
+          "label": "Preferir 1080p"
+        },
+        {
+          "value": "1440",
+          "label": "Preferir 1440p"
+        },
+        {
+          "value": "2160",
+          "label": "Preferir 2160p / 4K"
+        }
+      ],
+      "hint": "La calidad disponible depende de la fuente; no es un límite estricto."
+    },
+    {
+      "key": "networkMetadata",
+      "label": "Consultar calidades al reproducir",
+      "type": "toggle",
+      "default": false,
+      "hint": "Opcional: consultas a Blender al reproducir; sin cookies."
+    },
+    {
+      "key": "ownMovies",
+      "label": "Videos propios autorizados",
+      "type": "list",
+      "max": 20,
+      "fields": [
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "url",
+          "label": "Video HTTPS directo",
+          "type": "url",
+          "required": true
+        },
+        {
+          "key": "subs",
+          "label": "Subtítulo VTT o SRT HTTPS",
+          "type": "url"
+        },
+        {
+          "key": "audio",
+          "label": "Audio alternativo HTTPS",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "key": "ownLive",
+      "label": "Canales autorizados HTTPS",
+      "type": "list",
+      "max": 20,
+      "fields": [
+        {
+          "key": "title",
+          "label": "Nombre del canal",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "url",
+          "label": "HLS HTTPS directo",
+          "type": "url",
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "catalogUrl",
+      "label": "Mi catálogo JSON autorizado",
+      "type": "url",
+      "hint": "Formato Hydra schemaVersion 1. HTTPS público, sin claves."
+    },
+    {
+      "key": "authorizedHosts",
+      "label": "Servidores autorizados del catálogo",
+      "type": "list",
+      "max": 20,
+      "fields": [
+        {
+          "key": "url",
+          "label": "Origen HTTPS autorizado",
+          "type": "url",
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "metadataEnabled",
+      "label": "Enriquecer fichas con Kino",
+      "type": "toggle",
+      "default": false,
+      "hint": "Opcional: Kino consulta metadatos. No agrega fuentes de reproducción."
+    },
+    {
+      "key": "audioLanguage",
+      "label": "Audio preferido",
+      "type": "select",
+      "default": "es-419",
+      "options": [
+        {
+          "value": "es-419",
+          "label": "Español latino"
+        },
+        {
+          "value": "es-ES",
+          "label": "Español castellano"
+        },
+        {
+          "value": "original",
+          "label": "Orden original"
+        }
+      ]
+    },
+    {
+      "key": "subtitleLanguage",
+      "label": "Subtítulos preferidos",
+      "type": "select",
+      "default": "es-419",
+      "options": [
+        {
+          "value": "es-419",
+          "label": "Español latino"
+        },
+        {
+          "value": "es-ES",
+          "label": "Español castellano"
+        },
+        {
+          "value": "en",
+          "label": "Inglés"
+        },
+        {
+          "value": "off",
+          "label": "No agregar externos"
+        }
+      ]
+    },
+    {
+      "key": "cacheMinutes",
+      "label": "Caché temporal",
+      "type": "select",
+      "default": "15",
+      "options": [
+        {
+          "value": "0",
+          "label": "Desactivada"
+        },
+        {
+          "value": "5",
+          "label": "5 minutos"
+        },
+        {
+          "value": "15",
+          "label": "15 minutos"
+        },
+        {
+          "value": "60",
+          "label": "60 minutos"
+        }
+      ]
+    },
+    {
+      "key": "concurrency",
+      "label": "Peticiones simultáneas",
+      "type": "select",
+      "default": "2",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 · TV con pocos recursos"
+        },
+        {
+          "value": "2",
+          "label": "2 · recomendado"
+        },
+        {
+          "value": "3",
+          "label": "3 · máximo Hydra"
+        }
+      ]
+    },
+    {
+      "key": "verifyStreams",
+      "label": "Comprobar enlaces antes de reproducir",
+      "type": "toggle",
+      "default": false,
+      "hint": "HEAD por tandas hasta hallar una copia. Puede rechazar servidores sin HEAD."
+    },
+    {
+      "key": "privacySection",
+      "label": "Privacidad y diagnóstico",
+      "type": "section",
+      "hint": "El diagnóstico es local. Reproducir video contacta al proveedor."
+    },
+    {
+      "key": "privacyStatus",
+      "label": "Consultas de metadatos",
+      "type": "status"
+    },
+    {
+      "key": "catalogStatus",
+      "label": "Catálogo disponible",
+      "type": "status"
+    },
+    {
+      "key": "selfcheck",
+      "label": "Comprobar configuración",
+      "type": "action"
+    },
+    {
+      "key": "healthStatus",
+      "label": "Estado de conectores",
+      "type": "status"
+    },
+    {
+      "key": "cacheStatus",
+      "label": "Caché local",
+      "type": "status"
+    },
+    {
+      "key": "releaseStatus",
+      "label": "Versión y compatibilidad",
+      "type": "status"
+    },
+    {
+      "key": "clearCache",
+      "label": "Limpiar caché",
+      "type": "action"
+    },
+    {
+      "key": "clearLogs",
+      "label": "Borrar registros locales",
+      "type": "action"
+    },
+    {
+      "key": "resetConnectors",
+      "label": "Restablecer conectores",
+      "type": "action"
+    },
+    {
+      "key": "disableCatalog",
+      "label": "Desactivar catálogo remoto",
+      "type": "action"
+    }
+  ],
+  "discoverable": false,
+  "panel": {
+    "label": "CineInfo",
+    "icon": "info"
+  }
+}

@@ -1,0 +1,4 @@
+RetroKino Hydra - proyecto privado del usuario.
+UNLICENSED. No se concede una licencia pública de redistribución en esta entrega.
+Los derechos y licencias de contenidos, herramientas, iconos y referencias de terceros permanecen con sus titulares.
+Ver DEPENDENCIES-LICENSES.md.
