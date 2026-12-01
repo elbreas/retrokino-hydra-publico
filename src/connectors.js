@@ -1,3 +1,6 @@
+import { hAddonItems, hAddonCached, hAddonFind } from './addons.js';
+import { hAddonConfigs } from './addon-config.js';
+import { hPremiumItems } from './premium.js';
 import { hNasaItems } from './nasa.js';
 import { hContextData } from './context.js';
 // Independently implemented connectors. Reference plugins are never executed or imported.
@@ -95,17 +98,18 @@ export async function hRemoteCatalog({ fresh = false, budget } = {}) {
   }));
 }
 export function hConnectorList(budget) {
-  return [{ id: 'blender', load: async () => hBuiltins() }, { id: 'personal', load: async () => hPersonal() }, {id:'nasa',load:async()=>hNasaItems()}, ...(hConfig('catalogUrl', '') ? [{ id: 'catalog', load: () => hRemoteCatalog({ budget }) }] : [])];
+  return [...hAddonConfigs().map(c=>({id:c.id,load:()=>hAddonItems(c.id,budget)})),{ id: 'blender', load: async () => hBuiltins() }, { id: 'personal', load: async () => hPersonal() }, {id:'nasa',load:async()=>hNasaItems()}, {id:'premiumtv',load:async()=>hPremiumItems()}, ...(hConfig('catalogUrl', '') ? [{ id: 'catalog', load: () => hRemoteCatalog({ budget }) }] : [])];
 }
 export function hFindCached(ref) {
-  const local = hLocalFind(ref); if (local) return local;
+  const local = hLocalFind(ref) || hAddonCached(ref); if (local) return local;
   const url = hConfig('catalogUrl', '');
   const items = hCache.get(hCacheKey('catalog', [url, hSettingsKey()])) || [];
   return items.flatMap(x => [x, ...(x.episodes || [])]).find(x => x.ref === ref) || null;
 }
-export function hLocalFind(ref) { return [...hBuiltins(), ...hNasaItems(), ...EPISODES.map(x => ({ ...x, kind: 'episode', connector: 'blender', title: x.title, seriesRef: SERIES.ref })), ...hPersonal()].find(x => x.ref === ref); }
+export function hLocalFind(ref) { return [...hBuiltins(), ...hNasaItems(), ...hPremiumItems(), ...EPISODES.map(x => ({ ...x, kind: 'episode', connector: 'blender', title: x.title, seriesRef: SERIES.ref })), ...hPersonal()].find(x => x.ref === ref); }
 export async function hFind(ref, { fresh = false, budget } = {}) {
-  const local = hLocalFind(ref); if (local) return local;
+  const local = hLocalFind(ref) || hAddonCached(ref); if (local) return local;
+  if(typeof ref==='string'&&/^add-[a-f0-9]{16}$/.test(ref))return hAddonFind(ref,budget);
   if (typeof ref !== 'string' || !/^cat-[a-f0-9]{16}$/.test(ref)) return null;
   const items = await hRemoteCatalog({ fresh, budget }); return items.flatMap(x => [x, ...(x.episodes || [])]).find(x => x.ref === ref) || null;
 }

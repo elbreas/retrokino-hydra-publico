@@ -1,3 +1,4 @@
+import { H_ADDON_IDS } from './addon-config.js';
 import { hNasaItems } from './nasa.js';
 // Public Kino entry points; hBegin owns cache invalidation on every public invocation.
 import { VERSION, API, hFold, hContentRef } from './util.js';
@@ -41,9 +42,9 @@ export async function section(ctx) {
   return { tabs, tab, hero: { title: 'Sintel', text: 'Una historia de Blender Open Movies. Descubre tu biblioteca en la pantalla de Hydra.', image:OPEN.find(x=>x.ref==='sintel')?.backdrop }, rows: tab === 'all' ? rows.filter(x => H_HOME_IDS.includes(x.id)) : rows.filter(x => x.id === tab) };
 }
 async function hLiveItems(budget) { return (await hCollect(budget)).filter(x => x.kind === 'live'); }
-export async function liveCategories() { const budget = hBegin(), items = await hLiveItems(budget); return [...(items.some(x => x.connector === 'personal') ? [{ id: 'own-live', title: 'Mis canales autorizados', genre: 'otros' }] : []), ...(items.some(x => x.connector === 'catalog') ? [{ id: 'catalog-live', title: 'Canales del catálogo', genre: 'otros' }] : [])]; }
-export async function liveChannels(arg) { const budget = hBegin(), id = arg?.categoryId; return { items: (await hLiveItems(budget)).filter(x => (id === 'own-live' && x.connector === 'personal') || (id === 'catalog-live' && x.connector === 'catalog')).slice(0, 500).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: id })) }; }
-export async function liveSearch(arg) { const budget = hBegin(), q = hFold(arg?.query); return { items: q.length < 2 ? [] : (await hLiveItems(budget)).filter(x => hFold(x.title).includes(q)).slice(0, 100).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: x.connector === 'personal' ? 'own-live' : 'catalog-live' })) }; }
+export async function liveCategories() { const budget = hBegin(), items = await hLiveItems(budget); return [...(items.some(x => x.connector === 'personal') ? [{ id: 'own-live', title: 'Mis canales autorizados', genre: 'otros' }] : []), ...(items.some(x => x.connector === 'catalog') ? [{ id: 'catalog-live', title: 'Canales del catálogo', genre: 'otros' }] : []), ...H_ADDON_IDS.filter(id=>items.some(x=>x.connector===id)).map(id=>({id:id+'-live',title:id==='nuvio-sports'?'Nuvio Sports':'CNCVerse',genre:'deportes'})), ...(items.some(x=>x.connector==='premiumtv')?[{id:'premiumtv-live',title:'PremiumTV · selección revisable',genre:'otros'}]:[])]; }
+export async function liveChannels(arg) { const budget = hBegin(), id = arg?.categoryId; return { items: (await hLiveItems(budget)).filter(x => (id === 'own-live' && x.connector === 'personal') || (id === 'catalog-live' && x.connector === 'catalog') || (id==='premiumtv-live'&&x.connector==='premiumtv') || (H_ADDON_IDS.includes(x.connector)&&id===x.connector+'-live')).slice(0, 500).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: id })) }; }
+export async function liveSearch(arg) { const budget = hBegin(), q = hFold(arg?.query); return { items: q.length < 2 ? [] : (await hLiveItems(budget)).filter(x => hFold(x.title).includes(q)).slice(0, 100).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: H_ADDON_IDS.includes(x.connector)?x.connector+'-live':x.connector === 'personal' ? 'own-live' : x.connector==='premiumtv'?'premiumtv-live':'catalog-live' })) }; }
 export async function validateSettings(values) { return hValidate(values); }
 export async function settingsStatus() {
   hBegin(); const diagnostic = hDiagnosticReport();
@@ -53,7 +54,7 @@ export async function action(key) {
   hBegin();
   if (key === 'clearCache') { hCache.clear(); return { message: 'Caché temporal eliminada.' }; }
   if (key === 'clearLogs') { hClearLogs(); return { message: 'Registros locales eliminados.' }; }
-  if (key === 'resetConnectors') { for (const id of ['blender', 'personal', 'catalog', 'nasa']) hHealth().reset(id); hCache.clear(); return { message: 'Fuentes restablecidas. La siguiente consulta revisará sus datos.' }; }
+  if (key === 'resetConnectors') { for (const id of ['blender', 'personal', 'catalog', 'nasa', 'premiumtv',...H_ADDON_IDS]) hHealth().reset(id); hCache.clear(); return { message: 'Fuentes restablecidas. La siguiente consulta revisará sus datos.' }; }
   if (key === 'disableCatalog') { hHealth().disable('catalog', true); hCache.clear(); return { message: 'Conector de catálogo desactivado manualmente.' }; }
   if (key !== 'selfcheck') return null;
   const errors = hValidate({ ownMovies: hConfig('ownMovies', []), ownLive: hConfig('ownLive', []), catalogUrl: hConfig('catalogUrl', ''), authorizedHosts: hConfig('authorizedHosts', []) });

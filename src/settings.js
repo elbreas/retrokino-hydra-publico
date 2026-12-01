@@ -1,3 +1,5 @@
+import { hAddonConfigs } from './addon-config.js';
+import { H_PREMIUM_HOST } from './premium-data.js';
 import { H_NASA_HOST } from './nasa.js';
 import { hText, hKey } from './util.js';
 import { hSecure, hMime, H_FIXED_HOSTS } from './shield.js';
@@ -16,7 +18,7 @@ export function hCatalogUrls() {
 }
 export function hHosts() {
   
-  return [...new Set([...H_FIXED_HOSTS, H_NASA_HOST, ...hConfiguredHosts(), ...hCatalogUrls().map(x=>new URL(x).hostname)])];
+  return [...new Set([...H_FIXED_HOSTS, H_NASA_HOST, H_PREMIUM_HOST, ...hConfiguredHosts(), ...hCatalogUrls().map(x=>new URL(x).hostname)])];
 }
 export function hParseOwn(input, live = false) {
   if (!input || typeof input !== 'object') return null;
@@ -48,8 +50,10 @@ export function hValidate(values) {
   if (values?.catalogUrl && !hSecure(values.catalogUrl)) errors.catalogUrl = 'Usa un catálogo JSON HTTPS sin credenciales ni parámetros.';
   if (values?.authorizedHosts != null) {
     const rows = values.authorizedHosts;
-    if (!Array.isArray(rows) || rows.length > 20 || rows.some(x => { const u = hSecure(x?.url); return !u || u.pathname !== '/' || (x.backup&&(!hSecure(x.backup)||hSecure(x.backup).hostname!==u.hostname)); })) errors.authorizedHosts = 'Orígenes HTTPS públicos y hasta dos espejos alojados en esos orígenes.';
+    if (!Array.isArray(rows) || rows.length > 20 || rows.some(x => { const u = hSecure(x?.url); return !u || (!x.addon && u.pathname !== '/') || (x.backup&&(!hSecure(x.backup)||hSecure(x.backup).hostname!==u.hostname)); })) errors.authorizedHosts = 'Orígenes HTTPS públicos y hasta dos espejos alojados en esos orígenes.';
+    if(Array.isArray(rows)){const requested=rows.filter(x=>x?.addon);if(requested.length>2||hAddonConfigs(values).length!==requested.length)errors.authorizedHosts='Addon: URL HTTPS válida y confirmación nuvio-sports:AUTORIZADO o cncverse:AUTORIZADO, una entrada de cada tipo y sin espejo/PremiumTV.';}
     if(Array.isArray(rows)&&rows.filter(x=>x?.backup).length>2) errors.authorizedHosts='Máximo dos catálogos espejo.';
+    if(Array.isArray(rows)&&rows.some(x=>x?.premium && (typeof x.premium!=='string'||x.premium.trim().toUpperCase()!=='ACTIVAR'||hSecure(x?.url)?.hostname!==H_PREMIUM_HOST))) errors.authorizedHosts='Confirmación PremiumTV: usa el origen de la selección y escribe ACTIVAR.';
   }
   const selects = { quality: ['480', '720', '1080', '1440', '2160'], concurrency: ['1', '2', '3'], cacheMinutes: ['0', '5', '15', '60'], audioLanguage: ['es-419', 'es-ES', 'original'], subtitleLanguage: ['es-419', 'es-ES', 'en', 'off'] };
   for (const [key, options] of Object.entries(selects)) if (values?.[key] != null && !options.includes(values[key])) errors[key] = 'Elige una opción disponible.';

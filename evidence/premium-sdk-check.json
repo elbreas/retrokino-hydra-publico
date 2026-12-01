@@ -1,0 +1,7 @@
+{
+  "checks": 34,
+  "sandboxed": true,
+  "fixtureRequests": 4,
+  "defaultDisabled": true,
+  "limitations": "Synthetic HLS and SDK JSON/state validation; not native playback or content-rights verification."
+}

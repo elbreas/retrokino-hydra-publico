@@ -1,3 +1,6 @@
+import { hAddonStreams } from './addons.js';
+import { H_ADDON_IDS } from './addon-config.js';
+import { hPremiumStreams } from './premium.js';
 import { hNasaStreams } from './nasa.js';
 import { B } from './catalog.js';
 import { hError, hPool, hText, hKey } from './util.js';
@@ -38,6 +41,8 @@ async function hBlenderData(item, budget) {
   }));
 }
 async function hItemStreams(item, budget) {
+  if(H_ADDON_IDS.includes(item.connector))return hAddonStreams(item,budget);
+  if(item.connector==='premiumtv')return hRunConnector('premiumtv',()=>hPremiumStreams(item,budget));
   if(item.connector==='nasa') return hNasaStreams(item,hConfig('subtitleLanguage','es-419')!=='off');
   if (item.connector === 'personal') {
     const stream = { url: item.url, mime: item.mime, label: 'Fuente propia' };
@@ -70,7 +75,7 @@ async function hResolveChoices(ref, budget) {
     const fresh = await hFind(ref, { fresh: true, budget });
     if (fresh) choices = await hItemStreams(fresh, budget);
   }
-  choices = choices.filter((s, i, a) => hSecure(s.url) && a.findIndex(x => x.url === s.url) === i).slice(0, 9);
+  choices = choices.filter((s, i, a) => hSecure(s.url,{query:items.some(x=>H_ADDON_IDS.includes(x.connector))}) && a.findIndex(x => x.url === s.url) === i).slice(0, 9);
   return { items, choices };
 }
 export async function hSourceOptions(ref, budget) {

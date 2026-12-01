@@ -34,13 +34,13 @@ export class HydraTransport {
     if (this.queue.length >= this.maxQueue) throw hError('busy', 'Hay demasiadas peticiones pendientes. Prueba de nuevo.');
     return new Promise((resolve, reject) => { this.queue.push({ host, budget, fn, resolve, reject }); this.pump(); });
   }
-  async request(raw, { hosts, method = 'GET', json = true, maxChars = 262144, retries = 1, budget = new HydraBudget() } = {}) {
+  async request(raw, { hosts, method = 'GET', json = true, text = false, maxChars = 262144, retries = 1, budget = new HydraBudget() } = {}) {
     const url = hAdmit(raw, hosts, { query: true });
     return this.slot(new URL(url).hostname, budget, async () => {
       for (let attempt = 0; ; attempt++) {
         try {
           const timeoutMs = budget.start();
-          const r = await this.fetcher(url, { method, cookies: false, redirect: 'manual', timeoutMs, maxBytes: json ? 524288 : 1024, headers: { Accept: json ? 'application/json' : '*/*' } });
+          const r = await this.fetcher(url, { method, cookies: false, redirect: 'manual', timeoutMs, maxBytes: json || text ? 524288 : 1024, headers: { Accept: json ? 'application/json' : '*/*' } });
           if (!budget.valid()) throw hError('config', 'La configuración cambió. Repite la operación.');
           if (r.url && hAdmit(r.url, hosts, { query: true }) !== url) throw hError('security', 'La fuente cambió de dirección inesperadamente.');
           if (r.status >= 300 && r.status < 400) throw hError('security', 'La fuente intentó redirigir la petición.');
@@ -48,7 +48,13 @@ export class HydraTransport {
             const code = r.status === 429 ? 'rate_limited' : r.status === 403 ? 'http_403' : r.status === 404 ? 'http_404' : r.status === 410 ? 'http_410' : r.status >= 500 ? 'http_500' : 'unavailable';
             throw hError(code, 'La fuente no está disponible en este momento.');
           }
-          if (!json) return r;
+          if (!json) {
+            if (!text) return r;
+            if(r.truncated===true)throw hError('too_large','La fuente devolvió texto incompleto.');
+            if(typeof r.text!=='function')throw hError('schema','La fuente no devolvió texto.');
+            const body=await r.text();if(typeof body!=='string'||body.length>maxChars||hBytes(body)>524288)throw hError('too_large','Texto demasiado grande.');
+            return body;
+          }
           if (r.truncated === true) throw hError('too_large', 'La fuente devolvió una respuesta incompleta por su tamaño.');
           const length = Number(r.headers?.['content-length']);
           if (Number.isFinite(length) && length > 524288) throw hError('too_large', 'La respuesta supera el límite del catálogo.');

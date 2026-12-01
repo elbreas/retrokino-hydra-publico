@@ -1,26 +1,27 @@
-# RetroKino Hydra 0.6.2 alpha — Thousand Sunny
+# RetroKino Hydra 0.6.5 alpha — integración parcial
 
-Descarga **retrokino-hydra-0.6.2.kinoplugin** (en GitHub, abrir el archivo y Download raw file). En el ZIP de código está en dist/. Importarlo desde Plugins de KinoTV. No se necesita instalar APK ni descomprimir el source ZIP para usarlo.
+**No están integrados los doce adaptadores de Xuper.** Esta entrega añade una implementación independiente del protocolo Stremio TV para Nuvio Sports y CNCVerse, configurable por el usuario y desactivada sin configuración. Se conserva PremiumTV con su única selección experimental DW. Los otros nueve adaptadores siguen sin implementar en Hydra; ver CONNECTOR-STATUS.md. No se añadieron nombres vacíos para aparentar integración.
 
-Esta versión integra **seis documentales de NASA** además de las 15 películas/cortos de Blender y la colección Caminandes. Incluye búsqueda, imágenes, fichas, alternativas de archivos, subtítulos publicados y un carrusel documental independiente. Los sitios privados de Xuper/YojaTV aún no están integrados.
+## Instalación y configuración
 
-Mantiene la pantalla propia, favoritos/recientes, CineInfo contextual y espejos del catálogo personal. La reproducción usa Kino. Idiomas, actores por escena y características técnicas solo se muestran según datos disponibles; no se inventan al traducir un título.
+Instalar retrokino-hydra-0.6.5.kinoplugin. No existe el apartado Fuentes en la pantalla de Hydra. Abrir KinoTV → Ajustes → Plugins → Hydra y editar Servidores autorizados y experimentos.
 
-**Pruebas:** 165 Node y 32 Python aprobadas; 34 comprobaciones SDK clásicas, 94 de pantalla y 4 del panel contextual, sin descartes. Red NASA: 19/19 respuestas 2xx, con muestras de seis videos MP4, seis imágenes y siete archivos de subtítulos. No significa películas completas reproducidas ni todas las alternativas verificadas. Móvil/TV físicos siguen pendientes.
+1. Añadir la URL base HTTPS del addon para el que tengas autorización, sin `/manifest.json` al final. Nuvio puede requerir su configuración en la ruta; CNCVerse requiere la ruta de tu propio perfil. No se incluye el perfil compartido de Xuper ni se suministran cuentas.
+2. En el campo `Addon y autorización`, escribir exactamente `nuvio-sports:AUTORIZADO` o `cncverse:AUTORIZADO`. Una entrada por conector, sin espejo/PremiumTV en esa misma fila. Esa confirmación declara que estás autorizado a utilizar sus emisiones.
+3. Añadir en filas separadas los orígenes HTTPS exactos autorizados de reproducción y, opcionalmente, imágenes. Un dominio del addon no autoriza automáticamente a todos sus CDN.
+4. Guardar y recargar. Los canales recibidos se muestran en En vivo y en la búsqueda interna; no se inventan canales si la fuente no responde.
+5. Para desactivar, borrar la fila o su confirmación. Tras una cuarentena, revisar dominios/configuración y usar Restablecer conectores. El filtro de búsqueda incluye ambos conectores.
 
-## Desarrollo
+Ejemplo con dominios ficticios: examples/addons-settings.json. No es una cuenta ni un perfil funcional.
 
-```sh
-node scripts/build-nasa.mjs
-node scripts/build.mjs
-npm test
-python3 scripts/package.py
-python3 -m unittest discover -s tests -p '*_test.py'
-node scripts/sdk-check.mjs /ruta/sdk
-node scripts/screen-check.mjs /ruta/sdk
-node scripts/context-sdk-check.mjs /ruta/sdk
-```
+## Alcance comprobable
 
-Sin dependencias npm de producción. SDK y REA son herramientas externas; pins/procedencia en evidence/. El ZIP completo incluye evidencias históricas, bundle REA actual y respaldos. GitHub contiene fuente modular, scripts, pruebas, snapshots y resultados pequeños; los bundles grandes están en el ZIP de la entrega, sin SDK/node_modules ni videos privados.
+Se consultan el manifiesto y los dos primeros catálogos TV elegibles, hasta 100 canales por addon. La búsqueda opera sobre esa selección, no sobre todo el catálogo remoto. El presupuesto global de Hydra sigue limitando llamadas y resultados. Selección por ID opaco, caché hasta cinco minutos según ajustes, límites de respuesta, cero reintentos del addon y aislamiento por conector.
 
-Ver UPDATE-0.6.2.md, TEST-REPORT.md, SECURITY.md, INSTALL.md y ROLLBACK.md. Objetivo KinoTV 0.9.93 (1309), perfil API 19; alpha, no estable ni paridad completa con Xuper. Los archivos 0.5.1 conservados en la raíz de GitHub son históricos; usar 0.6.2.
+El resolutor admite HLS HTTPS explícito `.m3u8`, incluidas consultas firmadas en orígenes autorizados. No ejecuta páginas, torrents, resolutores externos, DRM ni proxies con cabeceras. No importa subtítulos del addon, ni todos los tipos de stream de Stremio. No verifica por completo la cadena futura de segmentos del reproductor nativo. No se declara compatibilidad completa con todos los eventos/proveedores de Nuvio o CNCVerse.
+
+Pruebas: 199 Node + 32 Python; 210 comprobaciones SDK, todas ejecutadas y aprobadas. Respuestas externas simuladas para los nuevos addons: sin prueba de red ni reproducción física. API 19 conservada; objetivo KinoTV 0.9.93 (1309), hardware pendiente. El análisis REA histórico no corresponde a este nuevo bundle.
+
+## Desarrollo y recuperación
+
+`node scripts/build.mjs`, `npm test`, `python3 scripts/package.py`; las validaciones SDK reciben la ruta al SDK. Los módulos añadidos son src/addon-config.js y src/addons.js, desarrollados sin copiar código ni credenciales de Xuper. Se conservan las funciones de 0.6.4 y su instalador en backup/ para rollback. Guarda tus ajustes antes de instalar o volver a una versión anterior.

@@ -1,1 +1,1 @@
-2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407  dist/retrokino-hydra-0.6.2.kinoplugin
+26252e7495f4cce8a78c1d048c123383e78698a05a16793a079408a780a38247  retrokino-hydra-0.6.5.kinoplugin
