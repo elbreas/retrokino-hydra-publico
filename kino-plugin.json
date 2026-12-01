@@ -1,7 +1,7 @@
 {
   "id": "retrokino-hydra",
   "name": "RetroKino Hydra",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "apiVersion": 19,
   "entry": "plugin.js",
   "description": "Thousand Sunny alpha: pantalla propia, cine abierto, biblioteca autorizada y fuentes elegibles.",

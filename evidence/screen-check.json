@@ -189,10 +189,10 @@
     },
     {
       "device": "phone",
-      "name": "source-settings",
+      "name": "removed-sources-fallback",
       "type": "tree",
-      "nodes": 41,
-      "stateBytes": 1522,
+      "nodes": 210,
+      "stateBytes": 9116,
       "drops": []
     },
     {
@@ -206,7 +206,7 @@
       "name": "empty-search",
       "type": "tree",
       "nodes": 14,
-      "stateBytes": 1587,
+      "stateBytes": 9181,
       "drops": []
     },
     {
@@ -507,10 +507,10 @@
     },
     {
       "device": "tv",
-      "name": "source-settings",
+      "name": "removed-sources-fallback",
       "type": "tree",
-      "nodes": 41,
-      "stateBytes": 1227,
+      "nodes": 196,
+      "stateBytes": 8765,
       "drops": []
     },
     {
@@ -524,7 +524,7 @@
       "name": "empty-search",
       "type": "tree",
       "nodes": 14,
-      "stateBytes": 1292,
+      "stateBytes": 8830,
       "drops": []
     },
     {

@@ -20,7 +20,7 @@ for(const device of ['phone','tv']){
  await event('nav',undefined,'series');await tree('series');await event('detail','caminandes');await tree('series-detail');await event('play','caminandes');await event('back');
  await event('nav',undefined,'home');await event('detail','sintel');await tree('movie-detail');await event('favorite','sintel');await tree('favorite-added');
  await event('sourcesFor','sintel');await tree('source-selector');await event('playCopy',state.detail.options[0].ref);await event('reload');await tree('detail-reloaded');await event('back');
- await event('nav',undefined,'saved');await tree('saved');await event('nav',undefined,'sources');await tree('source-settings');
+ await event('nav',undefined,'saved');await tree('saved');await event('nav',undefined,'sources');assert.equal(state.view.tab,'home');await tree('removed-sources-fallback');
  route={name:'main',params:{}};await event('searchOpen');await tree('empty-search');state.inputs={query:'Sintell',kind:'movie',source:'blender',sort:'relevance'};
  await event('search');await tree('search-results');state.inputs.query='NOT_AN_AVAILABLE_TITLE';await event('search');await tree('empty-results');
  await event('back');await event('nav',undefined,'home');

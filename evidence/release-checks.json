@@ -1,14 +1,7 @@
 {
-  "previousFilesCompared": 352,
-  "previousFilesChanged": [],
-  "packageRuns": [
-    "retrokino-hydra-0.6.3.kinoplugin 44151 92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed\n",
-    "retrokino-hydra-0.6.3.kinoplugin 44151 92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed\n"
-  ],
-  "packageSha256": "92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed",
-  "entryMatchesReaInput": true,
-  "manifestMatchesReaInput": true,
-  "phase2Implemented": false,
-  "firstPhaseOperationalSourcesClaimed": 0,
-  "firstPhaseExperimentalSelections": 1
+  "version": "0.6.4",
+  "packageSha256": "78028cba1dcf93a821a75ed632102cc5461f81bf3ab467ba1d2af00031e21d52",
+  "packageBytes": 43490,
+  "change": "Remove sources page and navigation; preserve native settings and connectors",
+  "reaRerun": false
 }

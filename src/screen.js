@@ -1,5 +1,3 @@
-import { hPremiumEnabled } from './premium.js';
-import { H_PHASE_ONE } from './premium-data.js';
 // Original Hydra interface, inspired by the responsibilities observed in Xuper/YojaTV.
 // State contains bounded presentation data, not streams, credentials or entire catalogs.
 import { hText, hBytes, hError, hKey } from './util.js';
@@ -10,11 +8,10 @@ import { hFind } from './connectors.js';
 import { hCineInfo } from './cineinfo.js';
 import { hSourceOptions } from './resolver.js';
 import { hLibrary, hFavorite, hClearRecent, hValidRef } from './library.js';
-import { hSettingsKey, hConfig } from './settings.js';
-import { hDiagnosticReport } from './diagnostics.js';
+import { hSettingsKey } from './settings.js';
 import { EPISODES } from './catalog.js';
 import { hSecure } from './shield.js';
-const H_TABS = ['home', 'movies', 'series', 'saved', 'sources'];
+const H_TABS = ['home', 'movies', 'series', 'saved'];
 const H_SOURCES = ['all', 'blender', 'personal', 'catalog', 'nasa', 'premiumtv'];
 const H_SORTS = ['relevance', 'newest', 'title'];
 const H_PAGE = 12;
@@ -94,22 +91,7 @@ function hFrame(ctx,title,children,{front=false,nav=true}={}) {
     body:{type:'SingleChildScrollView',padding:{compact:16,expanded:24},children:[{type:'Column',gap:24,children}]},
     ...(nav?{bottomNavigationBar:{type:'NavigationBar',value:tab,onChanged:'nav',items:[
       {key:'home',icon:'home',label:'Inicio'},{key:'movies',icon:'movie',label:'Películas'},{key:'series',icon:'tv',label:'Series'},
-      {key:'saved',icon:'heart',label:'Favoritos'},{key:'sources',icon:'tune',label:'Fuentes'}]}}:{})};
-}
-function hSourcesPage(ctx) {
-  const report=hDiagnosticReport();
-  return hFrame(ctx,'Fuentes y preferencias',[
-    txt('Tu biblioteca, tus fuentes','h2'),txt('Hydra reúne lo disponible en Blender, tus enlaces y tu catálogo autorizado. Las fichas de Kino no añaden una fuente de reproducción.'),
-    ...report.connectors.map(c=>({type:'Card',variant:'outlined',children:[txt(c.id==='blender'?'Blender Open Movies':c.id==='personal'?'Biblioteca personal':c.id==='nasa'?'NASA · documentales':c.id==='premiumtv'?'PremiumTV · selección':'Catálogo autorizado','h3'),txt(c.id==='premiumtv'&&!hPremiumEnabled()?'Experimental · desactivada':c.id==='catalog'&&!hConfig('catalogUrl','')?'Sin configurar':c.measured?c.status+' · '+c.latencyMs+' ms':c.playback.failures?c.status+' · '+c.playback.failures+' fallos de reproducción':c.playback.starts?'Reproducciones iniciadas: '+c.playback.starts:'Catálogo configurado · reproducción sin comprobar en esta sesión','caption')]})),
-    txt('Xuper · primera tanda','h3'),...H_PHASE_ONE.map(x=>txt(x.name+': '+x.status+'. '+x.note,'caption')),
-    {type:'settings',keys:['ownMovies','ownLive','catalogUrl','authorizedHosts'],onSaved:'settingsSaved'},
-    txt('Reproducción e idiomas','h3'),{type:'settings',keys:['quality','audioLanguage','subtitleLanguage','networkMetadata','metadataEnabled','verifyStreams','cacheMinutes','concurrency'],onSaved:'settingsSaved'},
-    txt('Diagnóstico local','h3'),txt(report.network.active+' solicitudes activas · '+report.network.queued+' en cola. '+report.cache.entries+' entradas de caché.','caption'),
-    {type:'settings',keys:['selfcheck','clearCache','clearLogs','resetConnectors','disableCatalog']},
-    button('Borrar vistos recientes','clearRecent',undefined,{confirm:'¿Borrar únicamente los recientes de Hydra?'}),
-    txt('No hay envíos de diagnósticos, Telegram, anuncios ni aplicaciones externas obligatorias. El estado del conector no garantiza cada copia.','caption'),
-    {type:'TextButton',labelText:'Abrir catálogo clásico de Kino',onPressed:{go:{section:true}}}
-  ],{front:true});
+      {key:'saved',icon:'heart',label:'Favoritos'}]}}:{})};
 }
 function hSearchPage(ctx) {
   const v=ctx.state?.view||{}, search=ctx.state?.search||{};
@@ -149,13 +131,12 @@ export async function hScreen(ctx={}) {
   const route=ctx.route?.name||'main', view=ctx.state?.view;
   if(route==='detail') return hDetailPage(ctx);
   if(route==='search') return hSearchPage(ctx);
-  if(view?.tab==='sources') return hSourcesPage(ctx);
-  if(!view||view.signature!==hSettingsKey()) return hFrame(ctx,'RetroKino Hydra',[{type:'Skeleton',height:240,lines:3},txt('Preparando tu biblioteca…','caption')],{front:true});
+  if(!view||!H_TABS.includes(view.tab)||view.signature!==hSettingsKey()) return hFrame(ctx,'RetroKino Hydra',[{type:'Skeleton',height:240,lines:3},txt('Preparando tu biblioteca…','caption')],{front:true});
   if(view.tab!=='home') return hFrame(ctx,view.tab==='movies'?'Películas':view.tab==='series'?'Series y colecciones':view.collection==='recent'?'Vistos recientemente':'Tus favoritos',[txt(view.total+' títulos disponibles','caption'),...hGridNodes(view)],{front:true});
   const hero=view.featured, children=[];
   if(hero) children.push({type:'heroCard',title:hero.title,text:hero.overview,image:hero.backdrop||hero.poster,height:{compact:240,expanded:320},buttons:[{type:'ElevatedButton',labelText:'Reproducir',icon:'play',onPressed:{event:'play',arg:hero.ref}},{type:'TextButton',labelText:'Ver ficha',icon:'info',onPressed:{event:'detail',arg:hero.ref}}]});
   children.push(txt(view.counts.movies+' películas · '+view.counts.series+' colecciones · '+view.counts.live+' canales configurados','caption',{color:'muted'}),...view.rails.map(hRail));
-  if(!view.rails.length) children.push({type:'emptyState',title:'Añade tu biblioteca',text:'Abre Fuentes para configurar contenido autorizado.'});
+  if(!view.rails.length) children.push({type:'emptyState',title:'Añade tu biblioteca',text:'Configura tu biblioteca desde los ajustes del plugin en KinoTV.'});
   return hFrame(ctx,'RetroKino Hydra',children,{front:true});
 }
 async function hDetail(ref,budget) {
@@ -178,7 +159,7 @@ export async function hScreenEvent(ctx={}) {
       if(ctx.route?.name==='detail') return {state:{detail:await hDetail(ctx.route.params?.ref,budget)}};
       return {state:{view:await hScreenView(state.view||{},budget),detail:null}};
     }
-    if(name==='nav') {const tab=H_TABS.includes(value)?value:'home';return {state:{view:tab==='sources'?{...(state.view||{}),tab}:await hScreenView({tab},budget)}};}
+    if(name==='nav') {const tab=H_TABS.includes(value)?value:'home';return {state:{view:await hScreenView({tab},budget)}};}
     if(name==='category') {
       if(arg==='recent') return {state:{view:await hScreenView({tab:'saved',collection:'recent'},budget)}};
       if(['own','live','education','documentaries'].includes(arg)) return {go:{browse:{ref:arg}}};

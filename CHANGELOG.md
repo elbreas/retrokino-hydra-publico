@@ -1,3 +1,9 @@
+# 0.6.4
+
+- Elimina Fuentes de la navegación y su pantalla redundante.
+- Las rutas antiguas vuelven a Inicio al recargar o navegar.
+- Conserva ajustes nativos, conectores y selección de reproducción.
+
 # Cambios
 
 ## 0.6.3 alpha
