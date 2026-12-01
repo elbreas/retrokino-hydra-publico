@@ -1,10 +1,10 @@
-# REA 0.6.2
+# REA del entry final Hydra 0.6.3
 
-Ejecución nueva real de rea-agents 6.10.1 (lockfile histórico, npm ci --ignore-scripts --omit=optional). Se analizó JS/manifiesto como texto inerte.
+REA 6.10.1, análisis nuevo de entry/manifiesto finales como texto inerte.
 
 ```json
 {
-  "evidenceId": "ev_8f2e6b422c490e4b4cd1245b2b2f4c7b7cd6b26bad0e3e3ca5fe9585f1ce46f0",
+  "evidenceId": "ev_0343c4ae828bed2eb9c2e86de26632ab269b531443f68bdeac5f976e9de6fb4f",
   "statistics": {
     "findings": 21,
     "invalid_utf8_files": 0,
@@ -14,13 +14,13 @@ Ejecución nueva real de rea-agents 6.10.1 (lockfile histórico, npm ci --ignore
     "parsed_javascript_files": 1,
     "relevant_files": 2,
     "skipped_javascript_files": 0,
-    "text_bytes_read": 129916,
-    "visited_ast_nodes": 19581
+    "text_bytes_read": 137684,
+    "visited_ast_nodes": 20771
   },
   "semanticCounts": {
-    "nodes": 13550,
-    "relations": 13037,
-    "unknowns": 8122
+    "nodes": 14403,
+    "relations": 13934,
+    "unknowns": 8585
   },
   "coverage": {
     "limits": [],
@@ -33,6 +33,6 @@ Ejecución nueva real de rea-agents 6.10.1 (lockfile histórico, npm ci --ignore
 }
 ```
 
-Grafo parcial y semántica unknown, sin truncamiento. Cero fallos de parseo no certifica seguridad/Android; findings no son vulnerabilidades verificadas. hNasaAssetUrl, CineInfo, Kino.fetch y reproducción requieren además revisión y pruebas funcionales. No se hicieron nuevas trazas focalizadas en esta versión. Inputs/summary/timing/bundle completos en evidence/rea.
+Comparación exacta con inputs: release-checks.json. El grafo es parcial y la semántica conserva incógnitas; cero parse failures no demuestra seguridad total ni compatibilidad Android. No se hicieron trazas focalizadas nuevas de Hydra. Las nueve trazas y ambos análisis de Xuper son una revisión distinta, detallada en reports/xuper/. No se copian sus grafos completos al código del plugin.
 
-Comando: `rea analyze-javascript-application evidence/rea/input --detail summary --evidence_output /ruta/nueva.bundle.json --json --timings`. No sobrescribir bundles retenidos. En GitHub se conserva metrics/summary; el bundle grande está en el ZIP completo.
+Comando reproducible: `rea analyze-javascript-application evidence/rea/input --detail summary --evidence_output /ruta/nueva.bundle.json --json --timings`. Usar salida nueva; lockfile/licencia en evidence/tooling. El bundle propio completo está en el source ZIP; GitHub puede conservar solo resumen/metrics.

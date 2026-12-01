@@ -1,11 +1,14 @@
 {
-  "previousFilesCompared": 293,
+  "previousFilesCompared": 352,
   "previousFilesChanged": [],
   "packageRuns": [
-    "retrokino-hydra-0.6.2.kinoplugin 41620 2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407\n",
-    "retrokino-hydra-0.6.2.kinoplugin 41620 2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407\n"
+    "retrokino-hydra-0.6.3.kinoplugin 44151 92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed\n",
+    "retrokino-hydra-0.6.3.kinoplugin 44151 92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed\n"
   ],
-  "packageSha256": "2addc06fbe8fd6030eaad555f9a7e06f506e3bbbb972002f513395c1e6360407",
-  "entrySha256": "d7d53bd5467bea495458b3f2d0bfc90ea9241602ad7efb371a31a57b6635a544",
-  "matchesReaInputs": true
+  "packageSha256": "92de9bd6e18aa56a2fa1dbe931077b2901f436539c5d127c446d50b8291022ed",
+  "entryMatchesReaInput": true,
+  "manifestMatchesReaInput": true,
+  "phase2Implemented": false,
+  "firstPhaseOperationalSourcesClaimed": 0,
+  "firstPhaseExperimentalSelections": 1
 }

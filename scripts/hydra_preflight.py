@@ -14,7 +14,7 @@ from pathlib import Path, PurePosixPath
 MAX_PACKAGE = 8 * 1024 * 1024
 MAX_ENTRY = 1024 * 1024
 ALLOWED_CAPS = {'home', 'browse', 'search', 'episodes', 'resolve', 'channels', 'scopedSearch', 'screen'}
-FIXED_HOSTS = ['video.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov']
+FIXED_HOSTS = ['video.blender.org', 'upload.wikimedia.org', 'images-assets.nasa.gov', 'dwamdstream104.akamaized.net']
 FORBIDDEN = {'telemetry', 'tracking', 'identity', 'schedule', 'browser', 'visualBrowser', 'fetchHosts', 'streamHosts', 'liveStreamHosts', 'externalResolver', 'jobs', 'enhancements', 'consumes', 'provides', 'secrets', 'nuvioRepos', 'resolveAhead'}
 
 def unique_object(pairs):

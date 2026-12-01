@@ -1,7 +1,7 @@
 {
   "id": "retrokino-hydra",
   "name": "RetroKino Hydra",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "apiVersion": 19,
   "entry": "plugin.js",
   "description": "Thousand Sunny alpha: pantalla propia, cine abierto, biblioteca autorizada y fuentes elegibles.",
@@ -9,7 +9,8 @@
   "hosts": [
     "video.blender.org",
     "upload.wikimedia.org",
-    "images-assets.nasa.gov"
+    "images-assets.nasa.gov",
+    "dwamdstream104.akamaized.net"
   ],
   "capabilities": [
     "home",
@@ -128,7 +129,7 @@
     },
     {
       "key": "authorizedHosts",
-      "label": "Servidores autorizados del catálogo",
+      "label": "Servidores autorizados y experimentos",
       "type": "list",
       "max": 20,
       "fields": [
@@ -142,9 +143,14 @@
           "key": "backup",
           "label": "Catálogo espejo HTTPS (opcional)",
           "type": "url"
+        },
+        {
+          "key": "premium",
+          "label": "PremiumTV experimental: escribe ACTIVAR",
+          "type": "text"
         }
       ],
-      "hint": "Hasta dos espejos del mismo catálogo, alojados en el origen indicado."
+      "hint": "Espejos: máximo dos. PremiumTV requiere su origen y confirmación ACTIVAR."
     },
     {
       "key": "metadataEnabled",

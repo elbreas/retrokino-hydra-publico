@@ -1,0 +1,9 @@
+{
+  "authorizedHosts": [
+    {
+      "url": "https://dwamdstream104.akamaized.net/",
+      "premium": "ACTIVAR"
+    }
+  ],
+  "note": "Ejemplo de activación experimental explícita de una selección. No activa las otras cinco fuentes ni importa la lista completa."
+}

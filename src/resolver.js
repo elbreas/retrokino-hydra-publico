@@ -1,3 +1,4 @@
+import { hPremiumStreams } from './premium.js';
 import { hNasaStreams } from './nasa.js';
 import { B } from './catalog.js';
 import { hError, hPool, hText, hKey } from './util.js';
@@ -38,6 +39,7 @@ async function hBlenderData(item, budget) {
   }));
 }
 async function hItemStreams(item, budget) {
+  if(item.connector==='premiumtv')return hRunConnector('premiumtv',()=>hPremiumStreams(item,budget));
   if(item.connector==='nasa') return hNasaStreams(item,hConfig('subtitleLanguage','es-419')!=='off');
   if (item.connector === 'personal') {
     const stream = { url: item.url, mime: item.mime, label: 'Fuente propia' };

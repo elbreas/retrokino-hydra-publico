@@ -1,27 +1,28 @@
-# Pruebas de 0.6.2 alpha
+# Pruebas 0.6.3 alpha — primera tanda parcial
 
-| Ejecución real | Resultado |
+| Ejecución | Resultado |
 | --- | --- |
-| Node unitarias/integración/regresión/seguridad | 165/165, cero fallos/omitidas |
-| Python Preflight/manifiesto/paquete | 32/32 |
-| SDK clásico con seis resolves NASA nuevos | 34, cero descartes |
-| SDK pantalla móvil/TV y flujo NASA | 94, cero descartes |
-| SDK panel contextual con datos sintéticos | 4, cero descartes |
-| Validador oficial del manifiesto | Aceptado; API 19 |
-| Empaquetado | Dos ejecuciones idénticas, ver release-checks.json |
+| Node: núcleo, seguridad, integración y regresión | 184/184, cero fallos/omitidas |
+| Python: Preflight/manifiesto/paquete | 32/32 |
+| SDK clásico | 34 comprobaciones, cero descartes |
+| SDK pantalla móvil/TV | 94, cero descartes |
+| SDK panel contextual | 4, cero descartes |
+| SDK primera tanda experimental | 34, cero descartes |
+| Validador oficial | Acepta manifiesto API 19 |
+| Compilado | 26 módulos, comprobado --check |
 
-Las 12 pruebas nuevas verifican admisión host/ruta/obra, upgrade HTTPS acotado, límites/rendiciones, ausencia de calidad inferida, subtítulos und/off, búsqueda, carrusel, copias exactas, diagnóstico del plugin compilado e independencia de Blender. Un test inicial comparaba estados de dos instancias distintas (módulos fuente vs bundle): se corrigió para consultar el panel del mismo plugin compilado. No era un fallo confirmado de diagnóstico nativo.
+Los casos nuevos cubren M3U/EPG inerte, selección exacta, credenciales/opciones rechazadas, URI/host/DRM/variables HLS, cuerpo truncado, activación explícita, categorías/liveSearch/resolve/panel, 403 sin retry, cuarentena y continuidad de Blender/NASA. Los tests de red del plugin usan fixtures y el SDK V8; no son decodificación ni mando físico. La confirmación ACTIVAR se exige además del host; la tanda segunda no se activa.
 
-Se ajustaron expectativas históricas de recuentos/hosts al nuevo contenido. Máximo medido en las pantallas fixture: 210 nodos y 9522 bytes de estado; límites 600 y 65536. Es validación V8/JSON, no Flutter, D-pad, FPS ni decodificación. El snapshot no provoca fetch JSON durante navegación/búsqueda/resolución por defecto; imágenes y reproducción son conexiones reales del host cuando se usan.
+## Red real del análisis
 
-## Red nueva NASA
+PremiumTV lista: GET 200 (397865 bytes), 1938 entradas observadas. El selector propio, ejecutado sobre ese texto real, produjo una entrada. Caracol listado: 403, causa exacta no determinada. TV en Vivo portada: 200 con muestra 64 KiB; CablevisionHD/Fútbol Libre/DeporTV: 301 no seguidos; Nuvio: manifest público 200, sin streams. Índice público VOD referenciado: 404. Página DW histórica: 404. No se contactaron backend/portal/cuentas/perfiles privados.
 
-Dos consultas de búsqueda y seis manifests oficiales retenidos se usaron para generar seis entradas seleccionadas (sin trailers). Después se ejecutaron 19 GET HTTPS con lectura hasta 1024 bytes: **19/19 2xx**. Seis medios devolvieron 206, Content-Type video/mp4 y firma ftyp; seis imágenes devolvieron JPEG; siete subtítulos respondieron como VTT u octet-stream. La disponibilidad de un SRT no demuestra codificación/sincronía ni idioma.
+DW master: 200, HLS con cinco variantes declaradas; no se infiere resolución desde un nombre. Primer probe con muestra parcial de playlist dio un 404 y no permite determinar caducidad/truncamiento. Tras obtener una playlist completa acotada: 200, 42677 bytes y 302 referencias; marcadores de clave METHOD=NONE. La muestra del segmento recién referenciado devolvió 206, 1024 bytes y sincronía MPEG-TS. Esto no prueba reproducción completa, disponibilidad desde Chile, sonido o derechos. No se descargó un video completo.
 
-Solo se probó un archivo de reproducción por obra. No se descargaron videos completos ni se probaron todos los renditions, sonido, traducciones, codecs/HDR o velocidad sostenida. No se probaron estos enlaces desde Kino/Chile. Los scripts de red son herramientas opt-in de desarrollo; los datos históricos Blender/Caminandes no se suman como resultados actuales.
+Detalle en reports/xuper/evidence/. No sumar las comprobaciones de referencia como pruebas nuevas del runtime de Hydra. REA y los dos probes puros del proveedor son otra clase de evidencia; ver el informe profundo. Los probes usaron solo datos FAKE y no el plugin completo.
 
-## Estática y pendientes
+## Pendientes
 
-REA sobre el entry/manifiesto exactos actuales: ver REA-AUDIT.md y evidence/rea. No es auditoría semántica total ni certificación. SDK oficial restaurado de kino-plugin-archive commit 2067cd3ca3c28a2fc6a822eb83084de150ccd946; el pin SDK histórico no se pudo recuperar de ese repositorio y no se atribuye la ejecución a él.
+Primera tanda incompleta: una selección experimental, cinco fuentes no integradas. Segunda tanda solo analizada. Faltan importación en KinoTV 0.9.93 (1309), render/foco/mando, reproducción/pistas prolongadas, memoria/temperatura, recuperación y rollback reales. No hay firma de autor; SHA-256 solo comprueba integridad. Nunca declarar aprobado un caso físico por estos resultados.
 
-Pendientes físicos: importación de 0.6.2 en 0.9.93 (1309), mando y Back, reproducción prolongada, idiomas/subtítulos, persistencia/rollback, RAM/temperatura y fallos de red reales. Proveedores de Xuper/YojaTV siguen sin integrar. Paquete sin firma de autor: SHA-256 demuestra integridad comparada, no identidad.
+Las latencias de algunas consultas públicas de desarrollo superaron el timeout de 3 s del perfil del plugin. No equivalen a RTT Android: esa limitación puede impedir iniciar la selección en redes lentas y debe medirse en el dispositivo; no se presenta como rendimiento aprobado.

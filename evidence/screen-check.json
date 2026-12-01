@@ -191,7 +191,7 @@
       "device": "phone",
       "name": "source-settings",
       "type": "tree",
-      "nodes": 31,
+      "nodes": 41,
       "stateBytes": 1522,
       "drops": []
     },
@@ -509,7 +509,7 @@
       "device": "tv",
       "name": "source-settings",
       "type": "tree",
-      "nodes": 31,
+      "nodes": 41,
       "stateBytes": 1227,
       "drops": []
     },

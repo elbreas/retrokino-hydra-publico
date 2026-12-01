@@ -5,7 +5,7 @@ const H_NASA = [{"ref":"nasa-color","title":"El color del espacio","originalTitl
 
 // ---- src/util.js ----
 // Shared bounded primitives. No network or persistent writes at module load.
-const VERSION = '0.6.2';
+const VERSION = '0.6.3';
 const API = 19;
 function hText(value, max = 200) {
   return typeof value === 'string' || typeof value === 'number'
@@ -84,6 +84,20 @@ function hNasaStreams(item,subtitlesEnabled=true) {
   return parsed.files.map(s=>({url:s.url,mime:'video/mp4',label:s.label,...(subtitlesEnabled&&subs.length?{subtitles:subs.map(t=>({url:t.url,lang:'und',format:new URL(t.url).pathname.endsWith('.vtt')?'vtt':'srt'}))}:{})}));
 }
 
+// ---- src/premium-data.js ----
+// First phase, explicit selection only. This is not the full community playlist.
+const H_PREMIUM_HOST = 'dwamdstream104.akamaized.net';
+const H_PREMIUM_ROOT = 'https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8';
+const H_PREMIUM_M3U = '#EXTM3U\n#EXTINF:-1,DW Español\n'+H_PREMIUM_ROOT+'\n';
+const H_PHASE_ONE = [
+ {id:'premiumtv',name:'PremiumTV',status:'Implementada experimental',note:'Una señal; requiere origen y confirmación ACTIVAR. La lista completa no está autorizada ni integrada.'},
+ {id:'caracol',name:'Caracol / Ditu',status:'Bloqueada para esta entrega',note:'API respondió 403; requiere conservar permisos, región y DRM. Sin acceso aprobado en Hydra.'},
+ {id:'tvenvivo',name:'TV en Vivo',status:'Pendiente',note:'Scraper identificado; falta acceso autorizado a las señales. No implementado.'},
+ {id:'cablevisionhd',name:'CablevisionHD',status:'Pendiente',note:'Grilla e iframes identificados; derechos y orígenes no verificados. No implementado.'},
+ {id:'futbollibre',name:'Fútbol Libre',status:'Pendiente',note:'Agendas y resolutores identificados; sin fuentes deportivas autorizadas verificadas. No implementado.'},
+ {id:'deportv',name:'DeporTV',status:'Pendiente',note:'Agenda y cadenas de iframes identificadas; falta procedencia autorizada. No implementado.'}
+];
+
 // ---- src/shield.js ----
 // All external URL admission belongs here; DNS and native playback remain Kino-owned.
 
@@ -139,7 +153,7 @@ function hCatalogUrls() {
 }
 function hHosts() {
   
-  return [...new Set([...H_FIXED_HOSTS, H_NASA_HOST, ...hConfiguredHosts(), ...hCatalogUrls().map(x=>new URL(x).hostname)])];
+  return [...new Set([...H_FIXED_HOSTS, H_NASA_HOST, H_PREMIUM_HOST, ...hConfiguredHosts(), ...hCatalogUrls().map(x=>new URL(x).hostname)])];
 }
 function hParseOwn(input, live = false) {
   if (!input || typeof input !== 'object') return null;
@@ -173,6 +187,7 @@ function hValidate(values) {
     const rows = values.authorizedHosts;
     if (!Array.isArray(rows) || rows.length > 20 || rows.some(x => { const u = hSecure(x?.url); return !u || u.pathname !== '/' || (x.backup&&(!hSecure(x.backup)||hSecure(x.backup).hostname!==u.hostname)); })) errors.authorizedHosts = 'Orígenes HTTPS públicos y hasta dos espejos alojados en esos orígenes.';
     if(Array.isArray(rows)&&rows.filter(x=>x?.backup).length>2) errors.authorizedHosts='Máximo dos catálogos espejo.';
+    if(Array.isArray(rows)&&rows.some(x=>x?.premium && (typeof x.premium!=='string'||x.premium.trim().toUpperCase()!=='ACTIVAR'||hSecure(x?.url)?.hostname!==H_PREMIUM_HOST))) errors.authorizedHosts='Confirmación PremiumTV: usa el origen de la selección y escribe ACTIVAR.';
   }
   const selects = { quality: ['480', '720', '1080', '1440', '2160'], concurrency: ['1', '2', '3'], cacheMinutes: ['0', '5', '15', '60'], audioLanguage: ['es-419', 'es-ES', 'original'], subtitleLanguage: ['es-419', 'es-ES', 'en', 'off'] };
   for (const [key, options] of Object.entries(selects)) if (values?.[key] != null && !options.includes(values[key])) errors[key] = 'Elige una opción disponible.';
@@ -258,13 +273,13 @@ class HydraTransport {
     if (this.queue.length >= this.maxQueue) throw hError('busy', 'Hay demasiadas peticiones pendientes. Prueba de nuevo.');
     return new Promise((resolve, reject) => { this.queue.push({ host, budget, fn, resolve, reject }); this.pump(); });
   }
-  async request(raw, { hosts, method = 'GET', json = true, maxChars = 262144, retries = 1, budget = new HydraBudget() } = {}) {
+  async request(raw, { hosts, method = 'GET', json = true, text = false, maxChars = 262144, retries = 1, budget = new HydraBudget() } = {}) {
     const url = hAdmit(raw, hosts, { query: true });
     return this.slot(new URL(url).hostname, budget, async () => {
       for (let attempt = 0; ; attempt++) {
         try {
           const timeoutMs = budget.start();
-          const r = await this.fetcher(url, { method, cookies: false, redirect: 'manual', timeoutMs, maxBytes: json ? 524288 : 1024, headers: { Accept: json ? 'application/json' : '*/*' } });
+          const r = await this.fetcher(url, { method, cookies: false, redirect: 'manual', timeoutMs, maxBytes: json || text ? 524288 : 1024, headers: { Accept: json ? 'application/json' : '*/*' } });
           if (!budget.valid()) throw hError('config', 'La configuración cambió. Repite la operación.');
           if (r.url && hAdmit(r.url, hosts, { query: true }) !== url) throw hError('security', 'La fuente cambió de dirección inesperadamente.');
           if (r.status >= 300 && r.status < 400) throw hError('security', 'La fuente intentó redirigir la petición.');
@@ -272,7 +287,13 @@ class HydraTransport {
             const code = r.status === 429 ? 'rate_limited' : r.status === 403 ? 'http_403' : r.status === 404 ? 'http_404' : r.status === 410 ? 'http_410' : r.status >= 500 ? 'http_500' : 'unavailable';
             throw hError(code, 'La fuente no está disponible en este momento.');
           }
-          if (!json) return r;
+          if (!json) {
+            if (!text) return r;
+            if(r.truncated===true)throw hError('too_large','La fuente devolvió texto incompleto.');
+            if(typeof r.text!=='function')throw hError('schema','La fuente no devolvió texto.');
+            const body=await r.text();if(typeof body!=='string'||body.length>maxChars||hBytes(body)>524288)throw hError('too_large','Texto demasiado grande.');
+            return body;
+          }
           if (r.truncated === true) throw hError('too_large', 'La fuente devolvió una respuesta incompleta por su tamaño.');
           const length = Number(r.headers?.['content-length']);
           if (Number.isFinite(length) && length > 524288) throw hError('too_large', 'La respuesta supera el límite del catálogo.');
@@ -326,7 +347,7 @@ function hBegin(kind = 'catalog') {
 
 class HydraHealth {
   constructor({ now = () => Date.now(), restore = null, persist = () => {} } = {}) { this.now = now; this.persist = persist; this.states = new Map();
-    for (const id of ['blender', 'personal', 'catalog', 'nasa']) { const s = restore?.[id]; if (s && typeof s === 'object' && Number.isFinite(s.failures) && Number.isFinite(s.openUntil)) this.states.set(id, { failures: Math.min(20, Math.max(0, s.failures)), openUntil: Math.min(this.now() + 300000, Math.max(0, s.openUntil)), quarantine: s.quarantine === true, disabled: s.disabled === true, calls: 0, latencyMs: 0, code: '', playbackFailures: Number.isInteger(s.playbackFailures)?Math.min(20,Math.max(0,s.playbackFailures)):0, playbackStarts:0 }); }
+    for (const id of ['blender', 'personal', 'catalog', 'nasa', 'premiumtv']) { const s = restore?.[id]; if (s && typeof s === 'object' && Number.isFinite(s.failures) && Number.isFinite(s.openUntil)) this.states.set(id, { failures: Math.min(20, Math.max(0, s.failures)), openUntil: Math.min(this.now() + 300000, Math.max(0, s.openUntil)), quarantine: s.quarantine === true, disabled: s.disabled === true, calls: 0, latencyMs: 0, code: '', playbackFailures: Number.isInteger(s.playbackFailures)?Math.min(20,Math.max(0,s.playbackFailures)):0, playbackStarts:0 }); }
   }
   state(id) { if (!this.states.has(id)) this.states.set(id, { failures: 0, openUntil: 0, quarantine: false, disabled: false, calls: 0, latencyMs: 0, code: '', playbackFailures:0, playbackStarts:0 }); return this.states.get(id); }
   save() { this.persist(Object.fromEntries([...this.states].map(([id, s]) => [id, { failures: s.failures, openUntil: s.openUntil, quarantine: s.quarantine, disabled: s.disabled, playbackFailures:s.playbackFailures }]))); }
@@ -357,19 +378,70 @@ class HydraHealth {
 let hHealthInstance;
 function hHealth() { return hHealthInstance ||= new HydraHealth({ restore: hStorageGet('health'), persist: value => hStorageSet('health', value) }); }
 
+// ---- src/premium.js ----
+// Independently written bounded M3U/HLS adapter; no Xuper implementation or credentials.
+
+
+
+
+function hPremiumUrl(raw) {
+ const u=hSecure(raw);if(!u||u.hostname!==H_PREMIUM_HOST)return null;
+ try{const path=decodeURIComponent(u.pathname);if(!path.startsWith('/hls/live/2015530/dwstream104/')||/[\\\x00-\x20\x7f]/.test(path))return null;return u.href;}catch{return null;}
+}
+function hSelectPremiumM3u(text) {
+ if(typeof text!=='string'||hBytes(text)>524288)throw hError('too_large','Lista demasiado grande.');
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);if(lines.length>10000||lines[0].length>2048||!/^#EXTM3U(?:\s|$)/.test(lines[0].trim()))throw hError('schema','Lista M3U incompatible.');
+ if(lines.some(x=>/^#EXT-X-/i.test(x.trim())))throw hError('schema','Se esperaba una lista de canales, no un manifiesto HLS.');
+ let title='',blocked=false;const out=[];
+ for(const raw of lines.slice(1)){
+  const line=raw.trim();if(!line)continue;
+  if(line.length>2048){blocked=true;continue;}
+  if(line.startsWith('#EXTINF:')){title='';blocked=false;let quoted=false,comma=-1;for(let i=0;i<line.length;i++){if(line[i]==='"')quoted=!quoted;if(line[i]===','&&!quoted){comma=i;break;}}if(comma>=0)title=hText(line.slice(comma+1),100);continue;}
+  if(line.startsWith('#')){if(/^#(?:EXTVLCOPT|KODIPROP|EXTHTTP|EXT-X-)/i.test(line))blocked=true;continue;}
+  const u=hPremiumUrl(line);
+  // Approval is by exact URL, never by a title a remote list can forge.
+  if(!blocked&&title&&u===H_PREMIUM_ROOT&&!out.some(x=>x.url===u))out.push({ref:'premiumtv-dw-es',id:'premiumtv-dw-es',title:'DW Español',url:u,mime:'application/x-mpegURL',kind:'live',connector:'premiumtv',source:'PremiumTV · selección',genre:'Noticias',categories:['live'],aliases:[],summary:'Señal seleccionada de la lista usada por Xuper. No se importa la lista completa.',sourceUrl:'https://www.dw.com/es/',license:'Reproducción personal de señal pública; sin derechos de retransmisión atribuidos.'});
+  title='';blocked=false;
+ }
+ return out;
+}
+function hPremiumEnabled(){const rows=hConfig('authorizedHosts',[]);return Array.isArray(rows)&&rows.slice(0,20).some(x=>{const u=hSecure(x?.url);return u&&u.hostname===H_PREMIUM_HOST&&u.pathname==='/'&&typeof x.premium==='string'&&x.premium.trim().toUpperCase()==='ACTIVAR';});}
+function hPremiumItems(){return hPremiumEnabled()?hSelectPremiumM3u(H_PREMIUM_M3U):[];}
+function hParsePremiumHls(text,base=H_PREMIUM_ROOT){
+ if(typeof text!=='string'||hBytes(text)>262144)throw hError('too_large','Manifiesto demasiado grande.');
+ if(!hPremiumUrl(base))throw hError('security','Origen HLS no autorizado.');
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);if(lines.length>2000||lines[0].trim()!=='#EXTM3U')throw hError('schema','La señal no devolvió HLS válido.');
+ const uris=[];let variants=0;
+ function add(raw){let url;try{url=new URL(raw,base).href;}catch{throw hError('security','Dirección HLS inválida.');}if(!hPremiumUrl(url))throw hError('security','La señal intenta salir de su origen autorizado.');uris.push(url);if(uris.length>200)throw hError('too_large','Demasiadas referencias HLS.');}
+ for(const raw of lines.slice(1)){const line=raw.trim();if(!line)continue;if(line.length>2048)throw hError('too_large','Línea HLS demasiado larga.');
+  if(/^#EXT-X-(?:SESSION-)?KEY:/i.test(line)){const methods=[...line.matchAll(/(?:^|[:,])METHOD=([^,]+)/gi)];if(methods.length!==1||methods[0][1].toUpperCase()!=='NONE')throw hError('security','Esta selección no admite claves ni DRM.');}
+  if(line.startsWith('#EXT-X-STREAM-INF:'))variants++;
+  if(line.startsWith('#')){if(line.startsWith('#EXT-X-DEFINE:')||line.includes('{$'))throw hError('security','Variables HLS no admitidas.');const refs=[...line.matchAll(/\bURI="([^"]+)"/gi)];if(refs.length!==[...line.matchAll(/\bURI=/gi)].length)throw hError('schema','Referencia HLS no admitida.');for(const m of refs)add(m[1]);}
+  else {if(line.includes('{$'))throw hError('security','Variables HLS no admitidas.');add(line);}
+ }
+ if(!uris.length)throw hError('unavailable','La señal no publica referencias de reproducción.');
+ return {kind:variants?'master':'media',variants,uris:[...new Set(uris)]};
+}
+async function hPremiumStreams(item,budget){
+ if(!hPremiumEnabled()||item.ref!=='premiumtv-dw-es'||item.url!==H_PREMIUM_ROOT)throw hError('security','Canal no autorizado.');
+ const text=await hTransport().request(item.url,{hosts:[H_PREMIUM_HOST],json:false,text:true,retries:0,budget});hParsePremiumHls(text,item.url);
+ // Preserve the master: selecting a bare variant could lose its subtitle groups.
+ return [{url:item.url,mime:'application/x-mpegURL',label:'DW Español · HLS adaptativo'}];
+}
+
 // ---- src/diagnostics.js ----
 const H_CODES = ['network', 'timeout', 'too_large', 'security', 'invalid_json', 'schema', 'http_403', 'http_404', 'http_410', 'rate_limited', 'http_500', 'unavailable', 'playback', 'circuit_open', 'quarantine', 'disabled', 'config', 'budget', 'busy'];
 let hLogs;
 function hLog(connector, code, ms = 0) {
-  if (!hLogs) { const saved = hStorageGet('logs'); hLogs = (Array.isArray(saved) ? saved : []).filter(x => x && ['blender', 'personal', 'catalog', 'nasa', 'core'].includes(x.connector) && H_CODES.includes(x.code)).map(x => ({ at: Number.isFinite(x.at) ? x.at : 0, connector: x.connector, code: x.code, ms: Number.isFinite(x.ms) ? x.ms : 0 })).slice(-39); }
-  hLogs.push({ at: Math.floor(Date.now() / 60000) * 60000, connector: ['blender', 'personal', 'catalog', 'nasa'].includes(connector) ? connector : 'core', code: H_CODES.includes(code) ? code : 'unavailable', ms: Math.max(0, Math.min(60000, Math.round(ms))) });
+  if (!hLogs) { const saved = hStorageGet('logs'); hLogs = (Array.isArray(saved) ? saved : []).filter(x => x && ['blender', 'personal', 'catalog', 'nasa', 'premiumtv', 'core'].includes(x.connector) && H_CODES.includes(x.code)).map(x => ({ at: Number.isFinite(x.at) ? x.at : 0, connector: x.connector, code: x.code, ms: Number.isFinite(x.ms) ? x.ms : 0 })).slice(-39); }
+  hLogs.push({ at: Math.floor(Date.now() / 60000) * 60000, connector: ['blender', 'personal', 'catalog', 'nasa', 'premiumtv'].includes(connector) ? connector : 'core', code: H_CODES.includes(code) ? code : 'unavailable', ms: Math.max(0, Math.min(60000, Math.round(ms))) });
   hLogs = hLogs.slice(-40); hStorageSet('logs', hLogs);
 }
 function hClearLogs() { hLogs = []; hStorageSet('logs', []); }
 function hDiagnosticReport() {
   const saved = hLogs || hStorageGet('logs');
-  const errors = (Array.isArray(saved) ? saved : []).filter(x => x && ['blender', 'personal', 'catalog', 'nasa', 'core'].includes(x.connector) && H_CODES.includes(x.code)).map(x => ({ at: Number.isFinite(x.at) ? x.at : 0, connector: x.connector, code: x.code, ms: Number.isFinite(x.ms) ? x.ms : 0 })).slice(-40);
-  return { version: VERSION, apiVersion: API, release: 'alpha; dispositivo pendiente', cache: hCache.stats(), network: hTransport().stats(), connectors: ['blender', 'personal', 'catalog', 'nasa'].map(id => hHealth().report(id, id !== 'catalog' || !!hConfig('catalogUrl', ''), id === 'catalog')), errors, networkMetadata: hConfig('networkMetadata', false) === true, cineInfoNetwork: hConfig('metadataEnabled', false) === true };
+  const errors = (Array.isArray(saved) ? saved : []).filter(x => x && ['blender', 'personal', 'catalog', 'nasa', 'premiumtv', 'core'].includes(x.connector) && H_CODES.includes(x.code)).map(x => ({ at: Number.isFinite(x.at) ? x.at : 0, connector: x.connector, code: x.code, ms: Number.isFinite(x.ms) ? x.ms : 0 })).slice(-40);
+  return { version: VERSION, apiVersion: API, release: 'alpha; dispositivo pendiente', cache: hCache.stats(), network: hTransport().stats(), connectors: ['blender', 'personal', 'catalog', 'nasa', 'premiumtv'].map(id => hHealth().report(id, id==='premiumtv'?hPremiumEnabled():id !== 'catalog' || !!hConfig('catalogUrl', ''), id === 'catalog')), errors, networkMetadata: hConfig('networkMetadata', false) === true, cineInfoNetwork: hConfig('metadataEnabled', false) === true };
 }
 
 // ---- src/context.js ----
@@ -530,7 +602,7 @@ async function hRemoteCatalog({ fresh = false, budget } = {}) {
   }));
 }
 function hConnectorList(budget) {
-  return [{ id: 'blender', load: async () => hBuiltins() }, { id: 'personal', load: async () => hPersonal() }, {id:'nasa',load:async()=>hNasaItems()}, ...(hConfig('catalogUrl', '') ? [{ id: 'catalog', load: () => hRemoteCatalog({ budget }) }] : [])];
+  return [{ id: 'blender', load: async () => hBuiltins() }, { id: 'personal', load: async () => hPersonal() }, {id:'nasa',load:async()=>hNasaItems()}, {id:'premiumtv',load:async()=>hPremiumItems()}, ...(hConfig('catalogUrl', '') ? [{ id: 'catalog', load: () => hRemoteCatalog({ budget }) }] : [])];
 }
 function hFindCached(ref) {
   const local = hLocalFind(ref); if (local) return local;
@@ -538,7 +610,7 @@ function hFindCached(ref) {
   const items = hCache.get(hCacheKey('catalog', [url, hSettingsKey()])) || [];
   return items.flatMap(x => [x, ...(x.episodes || [])]).find(x => x.ref === ref) || null;
 }
-function hLocalFind(ref) { return [...hBuiltins(), ...hNasaItems(), ...EPISODES.map(x => ({ ...x, kind: 'episode', connector: 'blender', title: x.title, seriesRef: SERIES.ref })), ...hPersonal()].find(x => x.ref === ref); }
+function hLocalFind(ref) { return [...hBuiltins(), ...hNasaItems(), ...hPremiumItems(), ...EPISODES.map(x => ({ ...x, kind: 'episode', connector: 'blender', title: x.title, seriesRef: SERIES.ref })), ...hPersonal()].find(x => x.ref === ref); }
 async function hFind(ref, { fresh = false, budget } = {}) {
   const local = hLocalFind(ref); if (local) return local;
   if (typeof ref !== 'string' || !/^cat-[a-f0-9]{16}$/.test(ref)) return null;
@@ -705,6 +777,7 @@ async function hBlenderData(item, budget) {
   }));
 }
 async function hItemStreams(item, budget) {
+  if(item.connector==='premiumtv')return hRunConnector('premiumtv',()=>hPremiumStreams(item,budget));
   if(item.connector==='nasa') return hNasaStreams(item,hConfig('subtitleLanguage','es-419')!=='off');
   if (item.connector === 'personal') {
     const stream = { url: item.url, mime: item.mime, label: 'Fuente propia' };
@@ -886,7 +959,7 @@ function hClearRecent() { const lib = hLibrary(); lib.recent = []; if (!hStorage
 
 
 const H_TABS = ['home', 'movies', 'series', 'saved', 'sources'];
-const H_SOURCES = ['all', 'blender', 'personal', 'catalog', 'nasa'];
+const H_SOURCES = ['all', 'blender', 'personal', 'catalog', 'nasa', 'premiumtv'];
 const H_SORTS = ['relevance', 'newest', 'title'];
 const H_PAGE = 12;
 function hPicture(raw) { return typeof raw === 'string' && raw.length <= 512 && hSecure(raw) ? raw : undefined; }
@@ -971,7 +1044,8 @@ function hSourcesPage(ctx) {
   const report=hDiagnosticReport();
   return hFrame(ctx,'Fuentes y preferencias',[
     txt('Tu biblioteca, tus fuentes','h2'),txt('Hydra reúne lo disponible en Blender, tus enlaces y tu catálogo autorizado. Las fichas de Kino no añaden una fuente de reproducción.'),
-    ...report.connectors.map(c=>({type:'Card',variant:'outlined',children:[txt(c.id==='blender'?'Blender Open Movies':c.id==='personal'?'Biblioteca personal':c.id==='nasa'?'NASA · documentales':'Catálogo autorizado','h3'),txt(c.id==='catalog'&&!hConfig('catalogUrl','')?'Sin configurar':c.measured?c.status+' · '+c.latencyMs+' ms':c.playback.failures?c.status+' · '+c.playback.failures+' fallos de reproducción':c.playback.starts?'Reproducciones iniciadas: '+c.playback.starts:'Catálogo configurado · reproducción sin comprobar en esta sesión','caption')]})),
+    ...report.connectors.map(c=>({type:'Card',variant:'outlined',children:[txt(c.id==='blender'?'Blender Open Movies':c.id==='personal'?'Biblioteca personal':c.id==='nasa'?'NASA · documentales':c.id==='premiumtv'?'PremiumTV · selección':'Catálogo autorizado','h3'),txt(c.id==='premiumtv'&&!hPremiumEnabled()?'Experimental · desactivada':c.id==='catalog'&&!hConfig('catalogUrl','')?'Sin configurar':c.measured?c.status+' · '+c.latencyMs+' ms':c.playback.failures?c.status+' · '+c.playback.failures+' fallos de reproducción':c.playback.starts?'Reproducciones iniciadas: '+c.playback.starts:'Catálogo configurado · reproducción sin comprobar en esta sesión','caption')]})),
+    txt('Xuper · primera tanda','h3'),...H_PHASE_ONE.map(x=>txt(x.name+': '+x.status+'. '+x.note,'caption')),
     {type:'settings',keys:['ownMovies','ownLive','catalogUrl','authorizedHosts'],onSaved:'settingsSaved'},
     txt('Reproducción e idiomas','h3'),{type:'settings',keys:['quality','audioLanguage','subtitleLanguage','networkMetadata','metadataEnabled','verifyStreams','cacheMinutes','concurrency'],onSaved:'settingsSaved'},
     txt('Diagnóstico local','h3'),txt(report.network.active+' solicitudes activas · '+report.network.queued+' en cola. '+report.cache.entries+' entradas de caché.','caption'),
@@ -986,7 +1060,7 @@ function hSearchPage(ctx) {
   const nodes=[{type:'TextField',key:'query',labelText:'Título o nombre alternativo',hintText:'Por ejemplo: Sintel',value:search.q||'',maxLength:100,onSubmitted:'search',trailingIcon:'search',trailingLabel:'Buscar',onTrailingTap:'search'},
     {type:'Row',stackOnNarrow:true,gap:12,children:[
       {type:'DropdownButton',key:'kind',labelText:'Contenido',value:search.kind||'all',options:[{value:'all',label:'Todo'},{value:'movie',label:'Películas'},{value:'series',label:'Series'},{value:'live',label:'En vivo'}]},
-      {type:'DropdownButton',key:'source',labelText:'Fuente',value:search.source||'all',options:[{value:'all',label:'Todas'},{value:'blender',label:'Blender'},{value:'personal',label:'Personal'},{value:'catalog',label:'Mi catálogo'},{value:'nasa',label:'NASA'}]},
+      {type:'DropdownButton',key:'source',labelText:'Fuente',value:search.source||'all',options:[{value:'all',label:'Todas'},{value:'blender',label:'Blender'},{value:'personal',label:'Personal'},{value:'catalog',label:'Mi catálogo'},{value:'nasa',label:'NASA'},{value:'premiumtv',label:'PremiumTV · selección'}]},
       {type:'DropdownButton',key:'sort',labelText:'Orden',value:search.sort||'relevance',options:[{value:'relevance',label:'Relevancia'},{value:'newest',label:'Año disponible'},{value:'title',label:'Título A–Z'}]}
     ]},button('Buscar','search')];
   if(v.search&&v.q) nodes.push(txt(v.total+' resultados para «'+v.q+'»','caption'),...hGridNodes(v));
@@ -1123,9 +1197,9 @@ export async function section(ctx) {
   return { tabs, tab, hero: { title: 'Sintel', text: 'Una historia de Blender Open Movies. Descubre tu biblioteca en la pantalla de Hydra.', image:OPEN.find(x=>x.ref==='sintel')?.backdrop }, rows: tab === 'all' ? rows.filter(x => H_HOME_IDS.includes(x.id)) : rows.filter(x => x.id === tab) };
 }
 async function hLiveItems(budget) { return (await hCollect(budget)).filter(x => x.kind === 'live'); }
-export async function liveCategories() { const budget = hBegin(), items = await hLiveItems(budget); return [...(items.some(x => x.connector === 'personal') ? [{ id: 'own-live', title: 'Mis canales autorizados', genre: 'otros' }] : []), ...(items.some(x => x.connector === 'catalog') ? [{ id: 'catalog-live', title: 'Canales del catálogo', genre: 'otros' }] : [])]; }
-export async function liveChannels(arg) { const budget = hBegin(), id = arg?.categoryId; return { items: (await hLiveItems(budget)).filter(x => (id === 'own-live' && x.connector === 'personal') || (id === 'catalog-live' && x.connector === 'catalog')).slice(0, 500).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: id })) }; }
-export async function liveSearch(arg) { const budget = hBegin(), q = hFold(arg?.query); return { items: q.length < 2 ? [] : (await hLiveItems(budget)).filter(x => hFold(x.title).includes(q)).slice(0, 100).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: x.connector === 'personal' ? 'own-live' : 'catalog-live' })) }; }
+export async function liveCategories() { const budget = hBegin(), items = await hLiveItems(budget); return [...(items.some(x => x.connector === 'personal') ? [{ id: 'own-live', title: 'Mis canales autorizados', genre: 'otros' }] : []), ...(items.some(x => x.connector === 'catalog') ? [{ id: 'catalog-live', title: 'Canales del catálogo', genre: 'otros' }] : []), ...(items.some(x=>x.connector==='premiumtv')?[{id:'premiumtv-live',title:'PremiumTV · selección revisable',genre:'otros'}]:[])]; }
+export async function liveChannels(arg) { const budget = hBegin(), id = arg?.categoryId; return { items: (await hLiveItems(budget)).filter(x => (id === 'own-live' && x.connector === 'personal') || (id === 'catalog-live' && x.connector === 'catalog') || (id==='premiumtv-live'&&x.connector==='premiumtv')).slice(0, 500).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: id })) }; }
+export async function liveSearch(arg) { const budget = hBegin(), q = hFold(arg?.query); return { items: q.length < 2 ? [] : (await hLiveItems(budget)).filter(x => hFold(x.title).includes(q)).slice(0, 100).map(x => ({ id: x.id, ref: x.ref, title: x.title, categoryId: x.connector === 'personal' ? 'own-live' : x.connector==='premiumtv'?'premiumtv-live':'catalog-live' })) }; }
 export async function validateSettings(values) { return hValidate(values); }
 export async function settingsStatus() {
   hBegin(); const diagnostic = hDiagnosticReport();
@@ -1135,7 +1209,7 @@ export async function action(key) {
   hBegin();
   if (key === 'clearCache') { hCache.clear(); return { message: 'Caché temporal eliminada.' }; }
   if (key === 'clearLogs') { hClearLogs(); return { message: 'Registros locales eliminados.' }; }
-  if (key === 'resetConnectors') { for (const id of ['blender', 'personal', 'catalog', 'nasa']) hHealth().reset(id); hCache.clear(); return { message: 'Fuentes restablecidas. La siguiente consulta revisará sus datos.' }; }
+  if (key === 'resetConnectors') { for (const id of ['blender', 'personal', 'catalog', 'nasa', 'premiumtv']) hHealth().reset(id); hCache.clear(); return { message: 'Fuentes restablecidas. La siguiente consulta revisará sus datos.' }; }
   if (key === 'disableCatalog') { hHealth().disable('catalog', true); hCache.clear(); return { message: 'Conector de catálogo desactivado manualmente.' }; }
   if (key !== 'selfcheck') return null;
   const errors = hValidate({ ownMovies: hConfig('ownMovies', []), ownLive: hConfig('ownLive', []), catalogUrl: hConfig('catalogUrl', ''), authorizedHosts: hConfig('authorizedHosts', []) });

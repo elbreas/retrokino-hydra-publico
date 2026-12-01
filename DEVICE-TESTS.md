@@ -1,38 +1,9 @@
-> Antecedente conservado. Versión vigente 0.6.2: README.md, UPDATE-0.6.2.md y TEST-REPORT.md.
+# Pruebas físicas pendientes
 
-> Antecedente 0.6.0. Cambios y resultados vigentes de 0.6.1: ver UPDATE-0.6.1.md y TEST-REPORT.md.
+Registrar modelo, Android, Kino/build, red y método. Validar en móvil y Android TV de pocos recursos: importación 0.6.3, barra única, mando/foco/Back, búsqueda, fichas, favoritos/reinicio, CineInfo, estado de fuentes y rollback.
 
-# Guía de pruebas reales — pendiente 0.6.0
+Antes de activar PremiumTV, comprobar que no aparece como canal. Autorizar solo el host sin ACTIVAR debe mantenerla apagada. Después, agregar confirmación y guardar/recargar: debe aparecer una señal, nunca las otras 1.937 entradas. Abrir En vivo y comprobar video, sonido, cambio adaptativo y pistas. No asumir español para subtítulos ni calidad por nombre de archivo.
 
-Registrar Kino/build, Android, modelo, tipo de red y fecha. No publicar datos de cuenta ni URLs privadas. Ejecutar en móvil y Android TV, especialmente TV con poca RAM. Marcar cada caso ejecutado/aprobado/fallido/no ejecutado con evidencia; no completar por suposición.
+Probar quitar confirmación durante una operación, 403/404/429 desde servidor controlado, respuesta HLS malformada/truncada, origen externo, fallo y restablecimiento de cuarentena. Sintel/NASA deben seguir accesibles. No probar dominios de terceros manipulando su servicio. Medir inicio/RTT/RSS/almacenamiento y sesión prolongada; los tiempos de desarrollo no equivalen a Android.
 
-| Caso | Qué verificar |
-| --- | --- |
-| Instalación | Importa .kinoplugin, versión 0.6.0, permisos esperados, reinicio sin crash |
-| Inicio | Una sola barra compacta, imágenes reales y fallback al fallar red, sin espacio vacío excesivo |
-| Navegación | 5 pestañas, scroll vertical/horizontal, foco visible D-pad, sin saltos ni tarjetas inaccesibles |
-| Back | Ficha → página anterior; búsqueda → anterior; raíz → cerrar Hydra, sin bucles |
-| Búsqueda | Sintel/typo/título inexistente, filtro proveedor/tipo/orden, teclado, páginas 1 y 2 |
-| Películas | Sintel, Charge y otra obra: inicio, sonido, avance/retroceso, pausa, completar y reabrir |
-| Fuentes | Elegir otra calidad/copia y confirmar que se reproduce esa; copia retirada produce error claro |
-| Series | Caminandes lista episodios en orden; probar 2/3; 1 indica pendiente y puede fallar 403 |
-| Guardados | Añadir/quitar, cerrar/reabrir Kino; recientes solo tras started, borrar recientes |
-| Datos personales | Configurar URL propia y catálogo autorizado mínimo; categorías vacías no inventan títulos |
-| Audio/subs | Fixture propio con idiomas distintos y episodio/edición; comprobar correspondencia real, SRT/VTT, forzados si declarados |
-| Fallos | Sin red, red lenta, JSON malformado, 403/404/429/500 de servidor controlado; otras fuentes siguen accesibles |
-| Recuperación | Cambiar ajustes, recargar, limpiar caché, reset de fuente, desactivar catálogo, rollback |
-| Recursos | Inicio en frío/caliente, búsqueda, tiempo hasta video, RSS, almacenamiento y sesión larga |
-
-Anotar tiempos observados con método constante; no comparar benchmark Node con Android. Revisar legibilidad en pantalla pequeña y TV lejana, imágenes cargando, estados vacíos y retorno desde reproductor. El SDK no valida foco nativo, decodificador, HDR ni calidad de audio.
-
-El video aportado de 33 s corresponde a la experiencia anterior 0.5.1: permite observar navegación y algunos fotogramas de Sintel, pero no valida esta versión ni película completa/pistas. No se distribuye el video privado con el código.
-
-## Delta vigente 0.6.1
-
-Consultar UPDATE-0.6.1.md y TEST-REPORT.md. Proveedores externos aún pendientes; créditos/tiempos son declaraciones del catálogo, no identificación independiente. Mantener montajes e IDs equivalentes en espejos y probar en dispositivo físico. El reproductor sigue siendo el nativo de Kino.
-
-## Delta vigente 0.6.2
-
-24 módulos internos. NASA es fuente independiente con seis documentales y un solo host adicional, images-assets.nasa.gov. No se amplía hOfficial de Blender. Búsqueda y resolución locales desde snapshot generado, sin API/identidad/telemetría en runtime. Datos de escenas de 0.6.1 siguen declarativos. No hay paridad Xuper ni decodificador propio. Pruebas vigentes: TEST-REPORT.md; detalles de uso/derechos/límites: UPDATE-0.6.2.md. Para rollback usar backup/retrokino-hydra-0.6.1.kinoplugin.
-
-Caso adicional: abrir NASA, buscar «color del espacio», seleccionar dos copias distintas, probar subtítulos sin suponer idioma, y verificar NASA en el panel Fuentes tras un error de reproducción. Confirmar que Sintel sigue accesible.
+No validar segunda tanda ni otros plugins en esta fase. No publicar ajustes, cuentas o códigos personales.
