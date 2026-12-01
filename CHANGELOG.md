@@ -1,3 +1,7 @@
+# 0.6.5 alpha
+
+Añade dos conectores Stremio TV configurables para Nuvio Sports y CNCVerse, originales y opt-in. Admisión de orígenes explícitos, referencias opacas, respuestas acotadas, caché/health/reset y reproducción HLS sin cabeceras externas. Mantiene interfaz sin Fuentes. Integración de los doce adaptadores incompleta; ver CONNECTOR-STATUS.md.
+
 # 0.6.4
 
 - Elimina Fuentes de la navegación y su pantalla redundante.

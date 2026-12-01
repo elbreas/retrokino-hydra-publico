@@ -1,13 +1,13 @@
 {
-  "sha256": "78028cba1dcf93a821a75ed632102cc5461f81bf3ab467ba1d2af00031e21d52",
-  "sizeBytes": 43490,
+  "sha256": "26252e7495f4cce8a78c1d048c123383e78698a05a16793a079408a780a38247",
+  "sizeBytes": 45803,
   "errors": [],
   "warnings": [
     "Paquete local sin firma de autor. SHA-256 solo comprueba integridad."
   ],
   "manifest": {
     "id": "retrokino-hydra",
-    "version": "0.6.4",
+    "version": "0.6.5",
     "apiVersion": 19,
     "hosts": [
       "video.blender.org",

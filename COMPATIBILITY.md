@@ -1,3 +1,7 @@
+# Actualización 0.6.5
+
+La adición actual y sus límites están en README.md y CONNECTOR-STATUS.md; API 19 se conserva. Dos módulos propios, sin nuevas dependencias externas ni credenciales incluidas. Los documentos anteriores describen la base y se conservan a continuación. Las cifras/evidencias de versiones anteriores no son pruebas de esta versión.
+
 # Compatibilidad 0.6.3
 
 Objetivo: KinoTV 0.9.93 (1309) móvil/TV. API 19 conservada, por barra compacta/Back; mínimo documental 0.9.81. No se elevó a 30 por la versión del plugin estudiado. SDK oficial fijado en evidence/upstream-pins.json; validación de JSON/V8 aprobada, no render/DRM/decodificación nativos.

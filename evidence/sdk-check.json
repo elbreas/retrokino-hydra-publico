@@ -132,9 +132,9 @@
       "result": {
         "privacyStatus": "Desactivadas",
         "catalogStatus": "15 obras abiertas · 6 documentales NASA · 3 episodios · 0 videos propios · 0 canales propios",
-        "healthStatus": "blender: Operativo · personal: Operativo · catalog: Desactivado manualmente · nasa: Operativo · premiumtv: Desactivado manualmente",
+        "healthStatus": "blender: Operativo · personal: Operativo · catalog: Desactivado manualmente · nasa: Operativo · premiumtv: Desactivado manualmente · nuvio-sports: Desactivado manualmente · cncverse: Desactivado manua",
         "cacheStatus": "0 entradas · 0/262144 bytes",
-        "releaseStatus": "0.6.3 alpha · API 19 · pruebas físicas pendientes"
+        "releaseStatus": "0.6.5 alpha · API 19 · pruebas físicas pendientes"
       },
       "drops": []
     },

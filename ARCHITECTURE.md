@@ -1,3 +1,7 @@
+# Actualización 0.6.5
+
+La adición actual y sus límites están en README.md y CONNECTOR-STATUS.md; API 19 se conserva. Dos módulos propios, sin nuevas dependencias externas ni credenciales incluidas. Los documentos anteriores describen la base y se conservan a continuación. Las cifras/evidencias de versiones anteriores no son pruebas de esta versión.
+
 # Arquitectura 0.6.3
 
 26 módulos ES → plugin.js legible/determinista → único .kinoplugin de cuatro archivos. Los módulos premium-data.js/premium.js son originales de Hydra. premium-data fija una sola URL HLS y describe la primera tanda; no contiene código, cuentas ni perfiles de Xuper. premium.js selecciona una entrada M3U por URL exacta, valida manifests y expone el conector experimental.

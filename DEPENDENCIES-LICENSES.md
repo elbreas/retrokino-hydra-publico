@@ -1,3 +1,7 @@
+# Actualización 0.6.5
+
+La adición actual y sus límites están en README.md y CONNECTOR-STATUS.md; API 19 se conserva. Dos módulos propios, sin nuevas dependencias externas ni credenciales incluidas. Los documentos anteriores describen la base y se conservan a continuación. Las cifras/evidencias de versiones anteriores no son pruebas de esta versión.
+
 # Dependencias y licencias
 
 Código Hydra: original, UNLICENSED conservado. Producción sin dependencias npm añadidas. Node y Python estándar para desarrollo; SDK oficial de Kino externo, commit fijado; REA 6.10.1 externo/MIT con lockfile y licencia en evidence/tooling/. No se afirma ejecutar npm audit inexistente de dependencias de producción.

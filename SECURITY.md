@@ -1,3 +1,7 @@
+# Actualización 0.6.5
+
+La adición actual y sus límites están en README.md y CONNECTOR-STATUS.md; API 19 se conserva. Dos módulos propios, sin nuevas dependencias externas ni credenciales incluidas. Los documentos anteriores describen la base y se conservan a continuación. Las cifras/evidencias de versiones anteriores no son pruebas de esta versión.
+
 # Seguridad y privacidad 0.6.3
 
 No hay publicidad añadida, telemetría externa de Hydra, jobs, browser, identidad, helper o APK externa obligatoria, eval ni código descargado/ejecutado. Esta selección no solicita ni reutiliza cuentas/keys/sesiones de Xuper. Las conexiones de imágenes/playback son tráfico del proveedor y exponen la conexión/IP como cualquier HTTPS.

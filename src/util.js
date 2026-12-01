@@ -1,5 +1,5 @@
 // Shared bounded primitives. No network or persistent writes at module load.
-export const VERSION = '0.6.4';
+export const VERSION = '0.6.5';
 export const API = 19;
 export function hText(value, max = 200) {
   return typeof value === 'string' || typeof value === 'number'

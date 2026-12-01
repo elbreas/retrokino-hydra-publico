@@ -1,3 +1,7 @@
+# Actualización 0.6.5
+
+La adición actual y sus límites están en README.md y CONNECTOR-STATUS.md; API 19 se conserva. Dos módulos propios, sin nuevas dependencias externas ni credenciales incluidas. Los documentos anteriores describen la base y se conservan a continuación. Las cifras/evidencias de versiones anteriores no son pruebas de esta versión.
+
 # Hoja de ruta inmediata
 
 1. Revisar el análisis de las 12 fuentes y la primera tanda parcial 0.6.3.

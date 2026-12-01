@@ -1,0 +1,13 @@
+{
+  "checks": 44,
+  "providers": [
+    "nuvio-sports",
+    "cncverse"
+  ],
+  "devices": [
+    "phone",
+    "tv"
+  ],
+  "network": "fixtures only",
+  "physicalPlayback": false
+}

@@ -1,0 +1,16 @@
+{
+  "authorizedHosts": [
+    {
+      "url": "https://addons.example.org/mi-perfil",
+      "addon": "nuvio-sports:AUTORIZADO"
+    },
+    {
+      "url": "https://otro-addon.example.org/mi-perfil",
+      "addon": "cncverse:AUTORIZADO"
+    },
+    {
+      "url": "https://media.example.org/"
+    }
+  ],
+  "nota": "Ejemplo ficticio. Reemplazar por perfiles y orígenes propios autorizados; no contiene fuentes reales ni activa servicios por sí mismo."
+}

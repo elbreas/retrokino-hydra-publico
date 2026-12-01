@@ -1,7 +1,7 @@
 {
   "id": "retrokino-hydra",
   "name": "RetroKino Hydra",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "apiVersion": 19,
   "entry": "plugin.js",
   "description": "Thousand Sunny alpha: pantalla propia, cine abierto, biblioteca autorizada y fuentes elegibles.",
@@ -148,9 +148,14 @@
           "key": "premium",
           "label": "PremiumTV experimental: escribe ACTIVAR",
           "type": "text"
+        },
+        {
+          "key": "addon",
+          "label": "Addon y autorización (ver README)",
+          "type": "text"
         }
       ],
-      "hint": "Espejos: máximo dos. PremiumTV requiere su origen y confirmación ACTIVAR."
+      "hint": "Addons opt-in: URL base y confirmación. Autoriza aparte los CDN."
     },
     {
       "key": "metadataEnabled",

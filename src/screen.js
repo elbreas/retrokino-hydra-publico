@@ -12,7 +12,7 @@ import { hSettingsKey } from './settings.js';
 import { EPISODES } from './catalog.js';
 import { hSecure } from './shield.js';
 const H_TABS = ['home', 'movies', 'series', 'saved'];
-const H_SOURCES = ['all', 'blender', 'personal', 'catalog', 'nasa', 'premiumtv'];
+const H_SOURCES = ['all', 'blender', 'personal', 'catalog', 'nasa', 'premiumtv', 'nuvio-sports', 'cncverse'];
 const H_SORTS = ['relevance', 'newest', 'title'];
 const H_PAGE = 12;
 function hPicture(raw) { return typeof raw === 'string' && raw.length <= 512 && hSecure(raw) ? raw : undefined; }
@@ -98,7 +98,7 @@ function hSearchPage(ctx) {
   const nodes=[{type:'TextField',key:'query',labelText:'Título o nombre alternativo',hintText:'Por ejemplo: Sintel',value:search.q||'',maxLength:100,onSubmitted:'search',trailingIcon:'search',trailingLabel:'Buscar',onTrailingTap:'search'},
     {type:'Row',stackOnNarrow:true,gap:12,children:[
       {type:'DropdownButton',key:'kind',labelText:'Contenido',value:search.kind||'all',options:[{value:'all',label:'Todo'},{value:'movie',label:'Películas'},{value:'series',label:'Series'},{value:'live',label:'En vivo'}]},
-      {type:'DropdownButton',key:'source',labelText:'Fuente',value:search.source||'all',options:[{value:'all',label:'Todas'},{value:'blender',label:'Blender'},{value:'personal',label:'Personal'},{value:'catalog',label:'Mi catálogo'},{value:'nasa',label:'NASA'},{value:'premiumtv',label:'PremiumTV · selección'}]},
+      {type:'DropdownButton',key:'source',labelText:'Fuente',value:search.source||'all',options:[{value:'all',label:'Todas'},{value:'blender',label:'Blender'},{value:'personal',label:'Personal'},{value:'catalog',label:'Mi catálogo'},{value:'nasa',label:'NASA'},{value:'premiumtv',label:'PremiumTV · selección'},{value:'nuvio-sports',label:'Nuvio Sports'},{value:'cncverse',label:'CNCVerse'}]},
       {type:'DropdownButton',key:'sort',labelText:'Orden',value:search.sort||'relevance',options:[{value:'relevance',label:'Relevancia'},{value:'newest',label:'Año disponible'},{value:'title',label:'Título A–Z'}]}
     ]},button('Buscar','search')];
   if(v.search&&v.q) nodes.push(txt(v.total+' resultados para «'+v.q+'»','caption'),...hGridNodes(v));
